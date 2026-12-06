@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Clínica Dental Sonríe</title>
+<title>CMI Atención Odontológica</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -34,7 +34,7 @@ button,input,select{font:inherit}
 .top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:none}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 19px "Plus Jakarta Sans",sans-serif;white-space:nowrap}
-.logo svg{width:34px;height:34px}
+.logo svg{width:34px;height:34px;flex:none}.logo span{line-height:1}
 .nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
 .nav a{flex:none;padding:8px 12px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15px;color:var(--mut)}
 .nav a:hover,.nav a.on{background:var(--sky);color:var(--ink)}
@@ -66,7 +66,10 @@ button,input,select{font:inherit}
 .chip{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:500}
 .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
-.tr{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.tr{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.tr .art{position:relative;aspect-ratio:3/2}.tr .art svg{width:100%;height:100%;display:block}
+.tr .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.badge{position:absolute;left:12px;top:12px;background:#fff;color:#0b4f96;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;box-shadow:0 2px 8px rgba(3,20,45,.15)}
 .tr .ic{width:52px;height:52px;border-radius:14px;background:var(--sky);display:grid;place-items:center}
 .tr .ic svg{width:34px;height:34px}
 .tr p{color:var(--mut);font-size:15px;flex:1}
@@ -169,11 +172,11 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="tooth" d="M30 16C18 16 12 26 12 37 12 47 17 52 19 62 21 74 23 88 31 88 38 88 38 70 50 70 62 70 62 88 69 88 77 88 79 74 81 62 83 52 88 47 88 37 88 26 82 16 70 16 62 16 58 20 50 20 42 20 38 16 30 16Z"/></defs></svg>
-<div class="demo">Demo de propuesta: el nombre de la clínica, los precios, los productos y los datos son de ejemplo.</div>
+<div class="demo">Propuesta de sitio web para CMI. Los precios con la marca «Precio CMI» vienen del catálogo; lo demás es contenido de ejemplo.</div>
 
 <div id="site">
 <header class="top"><div class="wrap">
-  <a class="logo" href="#inicio"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="26" fill="#0b4f96"/><use href="#tooth" fill="#fff" transform="translate(18 17) scale(.64)"/></svg>Sonríe</a>
+  <a class="logo" href="#inicio"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="26" fill="#0b4f96"/><use href="#tooth" fill="#fff" transform="translate(18 17) scale(.64)"/></svg><span>CMI<small style="display:block;font:500 12px Inter,sans-serif;color:var(--mut);margin-top:2px">Atención Odontológica Integral</small></span></a>
   <nav class="nav" id="nav">
     <a href="#tratamientos">Tratamientos</a><a href="#agendar">Agendar</a><a href="#productos">Productos</a><a href="#publicaciones">Publicaciones</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a>
   </nav>
@@ -190,7 +193,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
       <input id="q" type="search" placeholder="¿Qué necesitas? Brackets, dolor de muela, limpieza…" autocomplete="off" aria-label="Buscar en el sitio">
       <div class="res" id="res" hidden></div>
     </div>
-    <div class="facts"><div><b>Lunes a viernes</b>8:00 a. m. – 5:00 p. m.</div><div><b>Sábados</b>8:00 a. m. – 12:00 m.</div><div><b>Choluteca</b>Honduras</div></div>
+    <div class="facts"><div><b>Lunes a viernes</b>8:00 a. m. – 5:00 p. m.</div><div><b>Sábados</b>8:00 a. m. – 12:00 m.</div><div><b>Choluteca</b>Blvd. Enrique Weddle, frente a AGACH</div></div>
   </div>
   <div class="scene">
     <svg viewBox="0 0 520 440" aria-hidden="true">
@@ -224,7 +227,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   <div class="head"><div><h2>Tratamientos y precios</h2><p>Precios claros desde el inicio. El costo final se confirma en tu consulta de diagnóstico, según lo que necesites.</p></div>
     <div class="chips" id="cats"></div></div>
   <div class="grid" id="trs"></div>
-  <p class="note" style="margin-top:14px">Precios de ejemplo en lempiras (L).</p>
+  <p class="note" style="margin-top:14px">Precios en lempiras (L). Los que llevan «Precio CMI» son del catálogo del doctor; los demás son de ejemplo.</p>
 </div></section>
 
 <section class="band alt" id="agendar"><div class="wrap">
@@ -244,7 +247,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
     </form>
     <aside class="ticket">
       <h3>Resumen de tu cita</h3>
-      <dl><dt>Tratamiento</dt><dd id="sT">—</dd><dt>Día</dt><dd id="sD">—</dd><dt>Hora</dt><dd id="sH">—</dd><dt>Duración</dt><dd id="sM">—</dd><dt>Lugar</dt><dd>Clínica Sonríe, Choluteca</dd></dl>
+      <dl><dt>Tratamiento</dt><dd id="sT">—</dd><dt>Día</dt><dd id="sD">—</dd><dt>Hora</dt><dd id="sH">—</dd><dt>Duración</dt><dd id="sM">—</dd><dt>Lugar</dt><dd>CMI, Blvd. Enrique Weddle, frente a AGACH, Choluteca</dd></dl>
       <div class="tot"><span>Precio de referencia</span><b id="sP">—</b></div>
       <div class="ok" id="ok"></div>
     </aside>
@@ -268,12 +271,12 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 </div></section>
 
 <footer class="band" id="contacto"><div class="wrap">
-  <div><a class="logo" href="#inicio" style="color:#fff;margin-bottom:12px"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="26" fill="#fff"/><use href="#tooth" fill="#0b4f96" transform="translate(18 17) scale(.64)"/></svg>Clínica Dental Sonríe</a>
-    <p>Atención dental general, ortodoncia y estética en Choluteca, Honduras.</p><p style="margin-top:14px"><a class="btn" href="#agendar">Agendar mi cita</a></p></div>
-  <div><h3>Visítanos</h3><p>Choluteca, Honduras<br>Dirección exacta por definir</p><p style="margin-top:10px">Lun–Vie 8:00 a. m. – 5:00 p. m.<br>Sáb 8:00 a. m. – 12:00 m.</p></div>
-  <div><h3>Escríbenos</h3><p>WhatsApp: +504 9555-0123 (ejemplo)</p><p style="margin-top:10px"><a href="#panel">Acceso del doctor</a></p></div>
+  <div><a class="logo" href="#inicio" style="color:#fff;margin-bottom:12px"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="26" fill="#fff"/><use href="#tooth" fill="#0b4f96" transform="translate(18 17) scale(.64)"/></svg>CMI · Atención Odontológica Integral</a>
+    <p>Endodoncia, prótesis, ortodoncia y odontología general en Choluteca, Honduras.</p><p style="margin-top:14px"><a class="btn" href="#agendar">Agendar mi cita</a></p></div>
+  <div><h3>Visítanos</h3><p>Blvd. Enrique Weddle, frente a AGACH<br>Choluteca, Honduras</p><p style="margin-top:10px">Lun–Vie 8:00 a. m. – 5:00 p. m.<br>Sáb 8:00 a. m. – 12:00 m.</p></div>
+  <div><h3>Escríbenos</h3><p>WhatsApp: +504 8979-2717</p><p style="margin-top:10px"><a href="#panel">Acceso del doctor</a></p></div>
 </div></footer>
-<a class="wa" id="wa" href="https://wa.me/50495550123" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.1 14.9l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 0 1 12 4zm-3.2 4c-.2 0-.6.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.2 5 4.3 2.4.9 2.9.8 3.4.7.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4l-.5-.3-1.9-.9c-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.5-.6.3-.5v-.5l-.9-2.1c-.2-.5-.4-.5-.6-.5h-.5z"/></svg><span>Escríbenos</span></a>
+<a class="wa" id="wa" href="https://wa.me/50489792717" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.1 14.9l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 0 1 12 4zm-3.2 4c-.2 0-.6.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.2 5 4.3 2.4.9 2.9.8 3.4.7.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4l-.5-.3-1.9-.9c-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.5-.6.3-.5v-.5l-.9-2.1c-.2-.5-.4-.5-.6-.5h-.5z"/></svg><span>Escríbenos</span></a>
 </div>
 
 <div id="panel">
@@ -314,7 +317,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const L=n=>'L '+Math.round(n).toLocaleString('es-HN');
-const WA='50495550123';
+const WA='50489792717';
 const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
 const DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
 const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
@@ -322,21 +325,29 @@ const hr=h=>{const H=Math.floor(h),m=h%1?'30':'00';return (H>12?H-12:H)+':'+m+(H
 const fd=d=>DIAS[d.getDay()]+' '+d.getDate()+' de '+MES[d.getMonth()];
 let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 
+const ENDO='Las endodoncias son la última oportunidad para salvar tus dientes dañados cuando presentan una infección, dejándolos completamente rehabilitados y libres de caries.';
 const TR=[
  {id:'con',n:'Consulta y diagnóstico',c:'Prevención',p:300,m:30,t:'Revisión completa, plan de tratamiento y presupuesto por escrito.',k:'eye'},
  {id:'lim',n:'Limpieza dental',c:'Prevención',p:700,m:45,t:'Remoción de sarro y placa con ultrasonido, pulido y flúor.',k:'spark'},
  {id:'sel',n:'Sellantes (por pieza)',c:'Prevención',p:350,m:20,t:'Protegen las muelas de niños y jóvenes contra las caries.',k:'shield'},
  {id:'res',n:'Resina (calza)',c:'Restauración',p:800,m:45,t:'Restauración del color del diente para caries pequeñas y medianas.',k:'dot'},
- {id:'end',n:'Endodoncia',c:'Restauración',p:4500,m:90,d:1,t:'Tratamiento de conductos para salvar un diente con dolor o infección.',k:'root'},
  {id:'cor',n:'Corona',c:'Restauración',p:6000,m:60,d:1,t:'Cubre y protege un diente muy dañado o después de una endodoncia.',k:'crown'},
+ {id:'eant',n:'Endodoncia de incisivos y caninos',c:'Endodoncia',p:null,e:3000,m:60,t:ENDO,k:'root',a:'endo',r:'inc'},
+ {id:'epre',n:'Endodoncia de premolares',c:'Endodoncia',p:3700,ok:1,m:75,t:ENDO,k:'root',a:'endo',r:'pre'},
+ {id:'emi',n:'Endodoncia de molares inferiores',c:'Endodoncia',p:5000,ok:1,m:90,t:ENDO,k:'root',a:'endo',r:'inf'},
+ {id:'ems',n:'Endodoncia de molares superiores',c:'Endodoncia',p:6000,ok:1,m:90,t:ENDO,k:'root',a:'endo',r:'sup'},
+ {id:'pfl',n:'Prótesis removible flexible',c:'Prótesis',p:7000,ok:1,m:45,t:'Recupera tu sonrisa con una prótesis libre de ganchos metálicos, de alta estética y funcionalidad.',k:'plus',a:'flex'},
  {id:'bla',n:'Blanqueamiento',c:'Estética',p:3500,m:75,t:'Aclara varios tonos en una sesión en clínica, con kit para casa.',k:'star'},
  {id:'car',n:'Carillas (por pieza)',c:'Estética',p:5500,m:60,d:1,t:'Corrigen forma, color y pequeños espacios entre dientes.',k:'star'},
  {id:'ort',n:'Ortodoncia con brackets',c:'Ortodoncia',p:8000,m:60,d:1,t:'Colocación de brackets metálicos. Control mensual desde L 800.',k:'brace'},
  {id:'ctl',n:'Control de ortodoncia',c:'Ortodoncia',p:800,m:30,t:'Cambio de ligas y ajuste mensual de tus brackets.',k:'brace'},
- {id:'ret',n:'Retenedores',c:'Ortodoncia',p:2500,m:30,t:'Mantienen tus dientes en su lugar al terminar la ortodoncia.',k:'shield'},
+ {id:'ret',n:'Retenedor dental de acetato',c:'Ortodoncia',p:1500,ok:1,m:30,t:'Retenedor transparente hecho a tu medida, para después del tratamiento de ortodoncia.',k:'shield',a:'ret'},
  {id:'ext',n:'Extracción simple',c:'Cirugía',p:600,m:30,t:'Retiro de piezas que no se pueden salvar, con anestesia local.',k:'plus'},
  {id:'cor3',n:'Extracción de cordal',c:'Cirugía',p:2500,m:60,d:1,t:'Retiro de muelas del juicio que causan dolor o molestias.',k:'plus'}
 ];
+const val=t=>t.p||t.e;
+const PV=t=>t.p?(t.d?'desde ':'')+L(t.p):'Precio a consultar';
+
 const PR=[
  {n:'Cepillo de ortodoncia',c:'Ortodoncia',p:120,k:'brush',col:['#2f7fd3','#0b4f96','#e8f2ff'],t:'Cerdas en forma de V para limpiar alrededor de los brackets.'},
  {n:'Cepillos interdentales',c:'Ortodoncia',p:180,k:'inter',col:['#ff6b5b','#c8382a','#ffeceb'],t:'Paquete de 6. Llegan debajo del arco y entre los dientes.'},
@@ -383,12 +394,28 @@ const art=p=>{const[c,d,l]=p.col;return `<svg viewBox="0 0 200 160" preserveAspe
 const PC={Ortodoncia:['#0b4f96','#2f7fd3'],Prevención:['#0b6e6c','#14a3a0'],Urgencias:['#c8382a','#ff6b5b'],Niños:['#4b32b8','#7a5af5'],Estética:['#0a3f7a','#ff8a7d']};
 const cover=(p,i)=>{const[a,b]=PC[p.c]||PC.Ortodoncia;return `<svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="320" height="160" fill="url(#g${i})"/><circle cx="250" cy="80" r="70" fill="#fff" opacity=".1"/><circle cx="250" cy="80" r="46" fill="#fff" opacity=".12"/><g transform="translate(206 36) scale(.88)"><g fill="#fff">${TOOTH}</g>${OV[p.k]||''}</g>${[0,1,2,3,4,5,6].map(j=>`<circle cx="${24+j*22}" cy="${130-(j%3)*6}" r="3" fill="#fff" opacity=".35"/>`).join('')}</svg>`};
 
+/* treatment art */
+const CC={Prevención:['#0b6e6c','#e2f7f6'],Restauración:['#0b4f96','#e8f2ff'],Endodoncia:['#0b4f96','#e3efff'],Prótesis:['#c8382a','#ffeceb'],Estética:['#4b32b8','#efeaff'],Ortodoncia:['#0b4f96','#e8f2ff'],Cirugía:['#0a3f7a','#e8f2ff']};
+const ROOTS={inf:{w:96,cusp:3,h:52,r:[[-24,13,-10,74],[24,13,10,74]]},sup:{w:92,cusp:3,h:50,r:[[-26,11,-18,62],[26,11,16,62],[0,10,0,70]]},pre:{w:66,cusp:2,h:50,r:[[-8,13,-3,82],[8,13,3,82]]},inc:{w:50,cusp:1,h:60,r:[[0,16,0,92]]}};
+const endo=(r,c,l)=>{const T=ROOTS[r],cx=120,yt=22,yb=yt+T.h,x0=cx-T.w/2,x1=cx+T.w/2,n=T.cusp,step=T.w/n;
+ let cr=`M${x0} ${yb} L${x0} ${yt+16}`;for(let j=0;j<n;j++){const a=x0+j*step,b=a+step;cr+=` Q${a+step/2} ${yt-14} ${b} ${yt+(j==n-1?16:6)}`}cr+=` L${x1} ${yb} Q${cx} ${yb+10} ${x0} ${yb}Z`;
+ const order=[...T.r].sort((a,b)=>a[2]===0?-1:1);
+ const roots=order.map(([b,w,tl,len],i)=>{const bx=cx+b,ax=bx+tl,ay=yb+len;return `<path d="M${bx-w} ${yb-2}Q${bx-w+tl*.5} ${yb+len*.6} ${ax} ${ay}Q${bx+w+tl*.5} ${yb+len*.6} ${bx+w} ${yb-2}Z" fill="#fbf4e8" stroke="#d8c6a6" stroke-width="2" ${tl===0&&T.r.length===3?'opacity=".8"':''}/><path d="M${bx} ${yb-6}Q${bx+tl*.45} ${yb+len*.55} ${ax} ${ay-5}" stroke="#ff6b5b" stroke-width="3.4" fill="none" stroke-linecap="round"/>`}).join('');
+ return `<svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="en${r}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d3e2f3"/></linearGradient></defs><rect width="240" height="160" fill="${l}"/><g transform="translate(26 22) scale(.78)"><rect x="-40" y="${yb+6}" width="320" height="${200-yb}" fill="#b4cdea" opacity=".7"/><path d="M-40 ${yb+4}Q60 ${yb-8} 120 ${yb+6}T280 ${yb+2}V${yb+20}H-40Z" fill="#f4a3ad"/>${roots}<path d="${cr}" fill="url(#en${r})" stroke="#9fbde0" stroke-width="2"/><rect x="${cx-T.w*.22}" y="${yb-16}" width="${T.w*.44}" height="14" rx="6" fill="#ff6b5b"/><path d="M${x0+8} ${yt+20}Q${x0+6} ${yt+34} ${x0+12} ${yb-6}" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></g><circle cx="210" cy="26" r="5" fill="#ff6b5b"/><circle cx="222" cy="44" r="3" fill="#0b4f96" opacity=".4"/></svg>`};
+const arch=(clear,l)=>{const cx=120,cy=26,RX=82,RY=104;const gap=clear?[]:[2,3,9,10];let teeth='';
+ for(let i=0;i<14;i++){if(gap.includes(i))continue;const t=Math.PI*(.06+.88*i/13),x=cx-RX*Math.cos(t),y=cy+RY*Math.sin(t)*.95,ang=(Math.atan2(RY*Math.cos(t),RX*Math.sin(t))*180/Math.PI);const big=i<3||i>10,w=big?24:16,h=big?20:15;
+ teeth+=`<g transform="translate(${x} ${y}) rotate(${-ang+90})"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${big?7:6}" fill="${clear?'rgba(255,255,255,.55)':'#fff'}" stroke="${clear?'#fff':'#e6d9cf'}" stroke-width="${clear?2:1}"/>${big&&!clear?`<path d="M${-w/4} 0h${w/2}M0 ${-h/4}v${h/2}" stroke="#eadfd6" stroke-width="1.6"/>`:''}</g>`}
+ const path=`M${cx-RX*Math.cos(Math.PI*.04)} ${cy+RY*Math.sin(Math.PI*.04)}A${RX} ${RY*.95} 0 0 0 ${cx+RX*Math.cos(Math.PI*.04)} ${cy+RY*Math.sin(Math.PI*.04)}`;
+ return `<svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="240" height="160" fill="${clear?'#2f7fd3':l}"/>${clear?'<circle cx="200" cy="30" r="60" fill="#fff" opacity=".1"/>':''}<ellipse cx="120" cy="150" rx="80" ry="6" fill="#062f5c" opacity=".15"/>${clear?`<path d="${path}" stroke="rgba(255,255,255,.35)" stroke-width="34" fill="none" stroke-linecap="round"/><path d="${path}" stroke="#fff" stroke-width="2" fill="none" opacity=".8" transform="translate(0 -14)"/>`:`<path d="${path}" stroke="#f08a98" stroke-width="40" fill="none" stroke-linecap="round" opacity=".9"/><path d="${path}" stroke="#f7b3bd" stroke-width="18" fill="none" stroke-linecap="round" transform="translate(0 -6)"/><path d="M38 ${cy+30}q-14 -18 6 -26M202 ${cy+30}q14 -18 -6 -26" stroke="#f08a98" stroke-width="10" fill="none" stroke-linecap="round"/>`}${teeth}</svg>`};
+const gen=t=>{const[c,l]=CC[t.c]||CC.Prevención;return `<svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="240" height="160" fill="${l}"/><circle cx="120" cy="82" r="62" fill="${c}" opacity=".1"/><ellipse cx="120" cy="146" rx="46" ry="6" fill="${c}" opacity=".18"/><g transform="translate(76 30) scale(.88)"><g fill="#fff" stroke="${c}" stroke-width="3">${TOOTH}</g>${OV[t.k]||''}</g></svg>`};
+const tart=t=>{const[c,l]=CC[t.c]||CC.Prevención;return t.a==='endo'?endo(t.r,c,l):t.a==='flex'?arch(0,l):t.a==='ret'?arch(1,l):gen(t)};
+
 /* treatments */
 let cat='Todos',pcat='Todos';
 const cats=['Todos',...new Set(TR.map(t=>t.c))];
 const renderTR=()=>{
  $('#cats').innerHTML=cats.map(c=>`<button class="chip${c===cat?' on':''}" data-c="${c}">${c}</button>`).join('');
- $('#trs').innerHTML=TR.filter(t=>cat==='Todos'||t.c===cat).map(t=>`<article class="tr" id="tr-${t.id}"><div class="row"><div class="ic">${ic(t.k)}</div><span class="dur">${t.c} · ${t.m} min</span></div><h3>${t.n}</h3><p>${t.t}</p><div class="row"><span class="price">${t.d?'<small>desde</small>':''}${L(t.p)}</span><button class="btn sm blue" data-b="${t.id}">Agendar</button></div></article>`).join('');
+ $('#trs').innerHTML=TR.filter(t=>cat==='Todos'||t.c===cat).map(t=>`<article class="tr" id="tr-${t.id}"><div class="art">${tart(t)}${t.ok?'<span class="badge">Precio CMI</span>':''}</div><div class="bd"><span class="dur">${t.c} · ${t.m} min</span><h3>${t.n}</h3><p>${t.t}</p><div class="row"><span class="price">${t.p?(t.d?'<small>desde</small>':'')+L(t.p):'<small>Precio a consultar</small>'}</span><button class="btn sm blue" data-b="${t.id}">Agendar</button></div></div></article>`).join('');
 };
 $('#cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){cat=b.dataset.c;renderTR()}});
 $('#trs').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b){$('#bt').value=b.dataset.b;sum();location.hash='agendar';$('#agendar').scrollIntoView()}});
@@ -408,9 +435,9 @@ $('#pq').addEventListener('input',renderPO);
 $('#faq').innerHTML=FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 
 /* global search */
-const IDX=[...TR.map(t=>({l:t.n,s:'Tratamiento · '+(t.d?'desde ':'')+L(t.p),h:'tr-'+t.id,x:t.n+' '+t.c+' '+t.t})),...PR.map(p=>({l:p.n,s:'Producto · '+L(p.p),h:'productos',x:p.n+' '+p.c+' '+p.t})),...PO.map((p,i)=>({l:p.t,s:'Publicación',h:'po-'+i,x:p.t+' '+p.c+' '+p.r})),...FAQ.map(f=>({l:f[0],s:'Pregunta',h:'preguntas',x:f.join(' ')}))];
+const IDX=[...TR.map(t=>({l:t.n,s:'Tratamiento · '+PV(t),h:'tr-'+t.id,x:t.n+' '+t.c+' '+t.t})),...PR.map(p=>({l:p.n,s:'Producto · '+L(p.p),h:'productos',x:p.n+' '+p.c+' '+p.t})),...PO.map((p,i)=>({l:p.t,s:'Publicación',h:'po-'+i,x:p.t+' '+p.c+' '+p.r})),...FAQ.map(f=>({l:f[0],s:'Pregunta',h:'preguntas',x:f.join(' ')}))];
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
-const SYN={muela:'extraccion endodoncia dolor cordal',dolor:'endodoncia extraccion urgencias',frenos:'brackets ortodoncia',blanco:'blanqueamiento',calza:'resina',caries:'resina sellantes'};
+const SYN={muela:'extraccion endodoncia dolor cordal',nervio:'endodoncia',conducto:'endodoncia',placa:'protesis retenedor',dentadura:'protesis',protesis:'protesis flexible',dolor:'endodoncia extraccion urgencias',frenos:'brackets ortodoncia',blanco:'blanqueamiento',calza:'resina',caries:'resina sellantes'};
 $('#q').addEventListener('input',e=>{const q=norm(e.target.value.trim());const box=$('#res');if(q.length<2){box.hidden=true;return}
  const terms=q.split(/\s+/).flatMap(w=>[w,...(SYN[w]||'').split(' ').filter(Boolean)]);
  const r=IDX.map(i=>({i,sc:terms.filter(t=>norm(i.x).includes(t)).length})).filter(o=>o.sc).sort((a,b)=>b.sc-a.sc).slice(0,6);
@@ -425,10 +452,10 @@ const taken={};DAYS.forEach((d,i)=>{seed=31+i*13;taken[d.toDateString()]=hoursFo
 const nowH=new Date().getHours()+new Date().getMinutes()/60;
 const free=(d,h)=>!taken[d.toDateString()].includes(h)&&!(d.getTime()===today.getTime()&&h<=nowH);
 let bd=DAYS.find(d=>hoursFor(d).some(h=>free(d,h)))||DAYS[0],bh=null;
-$('#bt').innerHTML=TR.map(t=>`<option value="${t.id}">${t.n} · ${t.d?'desde ':''}${L(t.p)}</option>`).join('');
+$('#bt').innerHTML=TR.map(t=>`<option value="${t.id}">${t.n} · ${PV(t)}</option>`).join('');
 const renderDays=()=>{$('#days').innerHTML=DAYS.map((d,i)=>`<button type="button" class="day${d===bd?' on':''}" data-i="${i}"><small>${DIAS[d.getDay()].slice(0,3)}</small><b>${d.getDate()}</b><small>${MES[d.getMonth()].slice(0,3)}</small></button>`).join('');
  const hs=hoursFor(bd);$('#times').innerHTML=hs.map(h=>`<button type="button" class="time${h===bh?' on':''}" data-h="${h}" ${free(bd,h)?'':'disabled'}>${hr(h)}</button>`).join('');sum()};
-const sum=()=>{const t=TR.find(x=>x.id===$('#bt').value);$('#sT').textContent=t.n;$('#sD').textContent=fd(bd);$('#sH').textContent=bh?hr(bh):'Escoge una hora';$('#sM').textContent=t.m+' minutos';$('#sP').textContent=(t.d?'desde ':'')+L(t.p)};
+const sum=()=>{const t=TR.find(x=>x.id===$('#bt').value);$('#sT').textContent=t.n;$('#sD').textContent=fd(bd);$('#sH').textContent=bh?hr(bh):'Escoge una hora';$('#sM').textContent=t.m+' minutos';$('#sP').textContent=PV(t)};
 $('#days').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){bd=DAYS[+b.dataset.i];bh=null;renderDays()}});
 $('#times').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(b&&!b.disabled){bh=+b.dataset.h;renderDays();$('#berr').textContent=''}});
 $('#bt').addEventListener('change',sum);
@@ -446,12 +473,12 @@ $('#bf').addEventListener('submit',e=>{e.preventDefault();const n=$('#bn').value
 
 /* doctor panel data */
 const MONTHS=[];for(let i=5;i>=0;i--){const d=new Date(today.getFullYear(),today.getMonth()-i,1);MONTHS.push(d)}
-const W={con:22,lim:30,sel:8,res:24,end:5,cor:3,bla:6,car:2,ort:4,ctl:38,ret:3,ext:9,cor3:3};
+const W={con:22,lim:30,sel:8,res:24,cor:3,eant:2,epre:3,emi:3,ems:2,pfl:2,bla:6,car:2,ort:4,ctl:38,ret:4,ext:9,cor3:3};
 seed=99;
 const DATA=MONTHS.map((m,i)=>{const cur=i===5,f=cur?today.getDate()/30:1;const g=.82+i*.05;const w={};TR.forEach(t=>w[t.id]=Math.max(0,Math.round(W[t.id]*g*(0.75+rnd()*.5)*f)));
  const pv={};PR.forEach((p,j)=>pv[p.n]=Math.round((p.p>500?3:[26,14,20,6,18,12,15][j]||8)*g*(0.7+rnd()*.6)*f));
  const citas=Object.values(w).reduce((a,b)=>a+b,0);const canc=Math.round(citas*(.06+rnd()*.05));const nuevos=Math.round(citas*(.22+rnd()*.08));
- const ing=TR.reduce((a,t)=>a+w[t.id]*t.p,0)+PR.reduce((a,p)=>a+pv[p.n]*p.p,0);return{m,cur,w,pv,citas,canc,nuevos,ing}});
+ const ing=TR.reduce((a,t)=>a+w[t.id]*val(t),0)+PR.reduce((a,p)=>a+pv[p.n]*p.p,0);return{m,cur,w,pv,citas,canc,nuevos,ing}});
 $('#mon').innerHTML=DATA.map((d,i)=>`<option value="${i}">${MES[d.m.getMonth()][0].toUpperCase()+MES[d.m.getMonth()].slice(1)} ${d.m.getFullYear()}${d.cur?' (en curso)':''}</option>`).join('');
 let mi=4;$('#mon').value=mi;
 const pct=(a,b)=>b?Math.round((a-b)/b*100):0;
@@ -460,12 +487,12 @@ const renderRES=()=>{const D=DATA[mi],P=DATA[mi-1];const mn=MES[D.m.getMonth()];
  $('#rTitle').textContent='Resumen de '+mn+(D.cur?' (hasta hoy)':'');
  const asis=Math.round((1-D.canc/D.citas)*100);
  $('#kpis').innerHTML=[['Ingresos',L(D.ing),P?ch(D.ing,P.ing):''],['Citas atendidas',D.citas-D.canc,P?ch(D.citas,P.citas):''],['Pacientes nuevos',D.nuevos,P?ch(D.nuevos,P.nuevos):''],['Asistencia',asis+'%',`<span class="note">${D.canc} cancelaciones</span>`]].map(k=>`<div class="kpi"><small>${k[0]}</small><b>${k[1]}</b>${k[2]}</div>`).join('');
- const top=TR.map(t=>[t.n,D.w[t.id],D.w[t.id]*t.p]).sort((a,b)=>b[1]-a[1]).slice(0,7);const mx=top[0][1]||1;
+ const top=TR.map(t=>[t.n,D.w[t.id],D.w[t.id]*val(t)]).sort((a,b)=>b[1]-a[1]).slice(0,7);const mx=top[0][1]||1;
  $('#topT').textContent='Trabajos más realizados en '+mn;
  $('#top').innerHTML=top.map(r=>`<div class="bar"><div>${r[0]}</div><div class="t"><i style="width:${r[1]/mx*100}%"></i></div><span>${r[1]}</span></div>`).join('');
  const tp=Object.entries(D.pv).sort((a,b)=>b[1]-a[1]).slice(0,5);const mp=tp[0][1]||1;
  $('#topP').innerHTML=tp.map(r=>`<div class="bar"><div>${r[0]}</div><div class="t"><i style="width:${r[1]/mp*100}%"></i></div><span>${r[1]} u.</span></div>`).join('');
- const best=TR.map(t=>[t.n,D.w[t.id]*t.p]).sort((a,b)=>b[1]-a[1])[0];const trS=TR.reduce((a,t)=>a+D.w[t.id]*t.p,0);
+ const best=TR.map(t=>[t.n,D.w[t.id]*val(t)]).sort((a,b)=>b[1]-a[1])[0];const trS=TR.reduce((a,t)=>a+D.w[t.id]*val(t),0);
  $('#insight').innerHTML=`<p>El trabajo que más se hizo fue <b style="color:var(--ink)">${top[0][0].toLowerCase()}</b> (${top[0][1]} veces), pero el que más dinero dejó fue <b style="color:var(--ink)">${best[0].toLowerCase()}</b> con ${L(best[1])}.</p><p style="margin-top:10px">Los tratamientos dejaron ${L(trS)} y los productos ${L(D.ing-trS)} (${Math.round((D.ing-trS)/D.ing*100)}% del total).</p><p style="margin-top:10px">${D.canc} citas se cancelaron. Un recordatorio por WhatsApp el día antes ayuda a bajar ese número.</p>`;
  draw()};
 const s=$('#ch');
@@ -480,7 +507,7 @@ $('#mon').addEventListener('change',e=>{mi=+e.target.value;renderRES()});
 /* agenda */
 const NAMES=['María José Rivera','Carlos Andino','Ana Lucía Zelaya','José Ramón Osorto','Daniela Mejía','Luis Fernando Ordóñez','Karla Espinal','Óscar Midence','Gabriela Paz','Fernando Castillo','Sofía Aguilar','Wilmer Sánchez'];
 const STS=['Pendiente','Confirmada','Atendida','Canceló'];
-seed=5;const AG=hoursFor(today.getDay()?today:DAYS[0]).filter(()=>rnd()<.75).map((h,i)=>({d:today.getDay()?today:DAYS[0],h,n:NAMES[i],t:TR[[1,9,3,0,9,11,6,4][i%8]].n,s:h<nowH?'Atendida':i%3?'Confirmada':'Pendiente'}));
+seed=5;const AG=hoursFor(today.getDay()?today:DAYS[0]).filter(()=>rnd()<.75).map((h,i)=>({d:today.getDay()?today:DAYS[0],h,n:NAMES[i],t:TR[[1,13,3,0,7,9,14,6][i%8]].n,s:h<nowH?'Atendida':i%3?'Confirmada':'Pendiente'}));
 const apRow=(a,showD)=>{const b=BOOK.includes(a);return `<div class="ap${a.nw?' new':''}"><div class="hr">${hr(a.h).replace(/ (a\. m\.|p\. m\.|m\.)$/,'')}<small>${a.h<12?'a. m.':a.h===12?'m.':'p. m.'}</small></div><div><b>${esc(a.n)}</b><small>${esc(a.t)}${a.nw?' · reservada desde el sitio':''}${showD?' · '+fd(a.d):''}</small></div><button class="st ${a.s}" data-k="${b?'b':'a'}" data-i="${(b?BOOK:AG).indexOf(a)}">${a.s}</button></div>`};
 const renderAG=()=>{const td=AG[0]?AG[0].d:today;$('#aTitle').textContent=(td===today?'Agenda de hoy, ':'Agenda del ')+fd(td);
  const todays=[...AG,...BOOK.filter(b=>b.d.getTime()===td.getTime())].sort((a,b)=>a.h-b.h);
@@ -490,7 +517,7 @@ const renderAG=()=>{const td=AG[0]?AG[0].d:today;$('#aTitle').textContent=(td===
 ['#ag','#ag2'].forEach(id=>$(id).addEventListener('click',e=>{const b=e.target.closest('.st');if(!b)return;const a=(b.dataset.k==='b'?BOOK:AG)[+b.dataset.i];if(a){a.s=STS[(STS.indexOf(a.s)+1)%STS.length];renderAG()}}));
 
 /* works table */
-seed=21;const WK=[];for(let i=0;i<24;i++){const d=new Date(today);d.setDate(today.getDate()-Math.floor(i*1.3)-1);if(!d.getDay())d.setDate(d.getDate()-1);const t=TR[Math.floor(rnd()*TR.length)];WK.push({d,n:NAMES[Math.floor(rnd()*NAMES.length)],t:t.n,p:t.p,pg:rnd()<.8})}
+seed=21;const WK=[];for(let i=0;i<24;i++){const d=new Date(today);d.setDate(today.getDate()-Math.floor(i*1.3)-1);if(!d.getDay())d.setDate(d.getDate()-1);const t=TR[Math.floor(rnd()*TR.length)];WK.push({d,n:NAMES[Math.floor(rnd()*NAMES.length)],t:t.n,p:val(t),pg:rnd()<.8})}
 const renderTB=()=>{const q=norm($('#tq').value.trim());const r=WK.filter(w=>!q||norm(w.n+' '+w.t).includes(q));
  $('#tb').innerHTML=r.map(w=>`<tr><td data-l="Fecha">${w.d.getDate()} ${MES[w.d.getMonth()].slice(0,3)}</td><td data-l="Paciente">${w.n}</td><td data-l="Trabajo">${w.t}</td><td data-l="Monto" class="n">${L(w.p)}</td><td data-l="Pago"><span class="pill ${w.pg?'p':'d'}">${w.pg?'Pagado':'Pendiente'}</span></td></tr>`).join('')||`<tr><td colspan="5">Sin resultados para «${esc($('#tq').value)}».</td></tr>`};
 $('#tq').addEventListener('input',renderTB);
