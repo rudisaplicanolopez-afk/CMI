@@ -5,308 +5,380 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CMI Atención Odontológica</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion for the public site (warm, clean, trustworthy); work for the doctor's panel
-   IDEA the clinic's printed appointment card: enamel white, deep clinical blue, a gum-coral mark for what matters
-   PICTURE a large illustrated tooth scene in the blue hero, with the next free slot pinned on it; every product drawn in one style
-   COLOUR white ground, deep blue #0b4f96 fields, sky #e6f1ff surfaces, coral #ff6b5b accent; night = same at depth
-   TYPE Plus Jakarta Sans 800 display + Inter text
-   LAYOUT blue hero band (copy + search | scene), then full-width sections; phone stacks title, scene, search */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#061526);--ink:light-dark(#0a2238,#e9f2fc);--mut:light-dark(#4a5f74,#9db2c7);--blue:light-dark(#0b4f96,#0c3b70);--blue2:light-dark(#0a3f7a,#082c55);--sky:light-dark(#e8f2ff,#0b2340);--card:light-dark(#ffffff,#0b1f37);--line:light-dark(#d5e2f0,#1b3756);--coral:#ff6b5b;--coralInk:light-dark(#c8382a,#ff8c80);--ok:light-dark(#11795a,#4fd1a5)}
+/* VOICE a confident, premium clinic: calm, precise, clinical but warm; the doctor's panel reads like a well-made product
+   IDEA the dental lightbox: a deep night-blue field where the clinic's own x-rays and case photos glow, then porcelain-white rooms with a printed price list
+   PICTURE the doctor's real catalog photos as a lit collage in the hero, with the next free slot pinned on it; the same photos lead the featured treatments
+   COLOUR night #081627 hero/footer, CMI blue #1766e6, CMI cyan #5ccdf5 as the light, porcelain #f3f6fa rooms, white cards
+   TYPE Instrument Serif for headlines (elegant, editorial) + Manrope for everything readable
+   LAYOUT hero: copy left, lit collage right, white info strip straddling its bottom edge; phone: copy, collage, strip stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07111e);--alt:light-dark(#f3f6fa,#0a1828);--card:light-dark(#ffffff,#0d1f33);--ink:light-dark(#0b1b2c,#e8f0f8);--mut:light-dark(#566779,#9fb2c6);--line:light-dark(#e2e9f1,#1b3149);--blue:light-dark(#1766e6,#4d8ff5);--blueS:light-dark(#e9f1fe,#0f2745);--night:#081627;--night2:#0c2038;--cyan:#5ccdf5;--ok:light-dark(#0f7a55,#4fd1a5);--warn:light-dark(#b23b2e,#ff8f84);--r:20px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
-h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:19px}
-p{margin:0}a{color:inherit}img,svg{max-width:100%}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.04;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,6vw,80px)}h2{font-size:clamp(36px,4.4vw,56px)}
+h3{font-size:19px;font-weight:700;line-height:1.25;margin:0;letter-spacing:-.01em}
+p{margin:0}a{color:inherit}img{max-width:100%;display:block}
 button,input,select{font:inherit}
-.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(56px,7vw,104px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--coral);color:#fff;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap}
-.btn:hover{filter:brightness(1.06)}.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffb4aa;outline-offset:2px}
-.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
-.btn.blue{background:var(--blue);color:#fff}
-.btn.sm{min-height:38px;padding:0 14px;font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--blue);color:#fff;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.w{background:#fff;color:var(--night)}.btn.line{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn.sm{min-height:40px;padding:0 16px;font-size:14px}
+.btn svg{width:18px;height:18px}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
 .note{font-size:13px;color:var(--mut)}
-/* nav */
-.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:none}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 19px "Plus Jakarta Sans",sans-serif;white-space:nowrap}
-.logo svg{width:34px;height:34px;flex:none}.logo span{line-height:1}
-.nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
-.nav a{flex:none;padding:8px 12px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15px;color:var(--mut)}
-.nav a:hover,.nav a.on{background:var(--sky);color:var(--ink)}
-.demo{background:var(--ink);color:var(--bg);font-size:13px;text-align:center;padding:6px 16px}
+.kick{display:flex;align-items:center;gap:10px;color:var(--blue);font-weight:700;font-size:15px;margin-bottom:14px}
+.kick::before{content:"";width:28px;height:2px;background:currentColor;border-radius:2px}
+.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:40px}
+.head p{color:var(--mut);font-size:17px}
+/* top strip + nav */
+.strip{background:var(--night);color:#a9bdd3;font-size:13px}
+.strip .wrap{display:flex;justify-content:space-between;gap:16px;padding:8px max(5vw,16px);max-width:none;flex-wrap:wrap}
+.strip a{color:#fff;text-decoration:none;font-weight:600}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
+.logo svg{width:42px;height:42px;flex:none}
+.logo b{display:block;font-size:22px;font-weight:800;letter-spacing:.02em;line-height:1}
+.logo small{display:block;font-size:12px;color:var(--mut);font-weight:600;margin-top:3px;white-space:nowrap}
+.nav{display:flex;gap:2px;overflow-x:auto;flex:1;justify-content:center;scrollbar-width:none}
+.nav a{flex:none;padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;color:var(--mut)}
+.nav a:hover,.nav a.on{color:var(--ink);background:var(--alt)}
+.demo{background:#0f2b4a;color:#cfe3f7;font-size:13px;text-align:center;padding:7px 16px}
 /* hero */
-.hero{background:var(--blue);color:#fff;position:relative;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:center}
-.hero h1{font-size:clamp(36px,5vw,58px)}
-.hero p.lead{font-size:18px;margin:16px 0 24px;color:#d6e7fb;max-width:34em}
-.hero .acts{display:flex;flex-wrap:wrap;gap:12px}
-.facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:28px;font-size:15px;color:#d6e7fb}
-.facts b{display:block;color:#fff;font-weight:600}
-.scene{position:relative;aspect-ratio:13/11}
-.scene svg{width:100%;height:100%}
-.slot{position:absolute;left:2%;bottom:8%;background:#fff;color:#0a2238;border-radius:16px;padding:14px 16px;box-shadow:0 10px 30px rgba(3,20,45,.28);max-width:240px}
-.slot small{display:block;color:#4a5f74;font-size:13px}.slot b{font:700 18px "Plus Jakarta Sans",sans-serif}
-.slot a{display:inline-block;margin-top:6px;color:#c8382a;font-weight:600;font-size:14px}
-.search{margin-top:26px;position:relative;max-width:520px}
-.search input[type=search]{width:100%;height:52px;border-radius:14px;border:0;padding:0 16px 0 46px;font-size:16px;background:#fff;color:#0a2238}
-.search svg{position:absolute;left:14px;top:15px;width:22px;height:22px}
-.res{position:absolute;left:0;right:0;top:58px;background:var(--card);color:var(--ink);border-radius:14px;box-shadow:0 14px 40px rgba(3,20,45,.3);overflow:hidden;z-index:5}
-.res a{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;text-decoration:none;border-top:1px solid var(--line)}
-.res a:first-child{border-top:0}.res a:hover{background:var(--sky)}
-.res span{font-size:13px;color:var(--mut);white-space:nowrap}
-/* sections */
-.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px}
-.head p{color:var(--mut);max-width:36em;margin-top:8px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:500}
-.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
-.tr{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.tr .art{position:relative;aspect-ratio:3/2}.tr .art svg{width:100%;height:100%;display:block}
-.tr .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
-.badge{position:absolute;left:12px;top:12px;background:#fff;color:#0b4f96;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;box-shadow:0 2px 8px rgba(3,20,45,.15)}
-.tr .ic{width:52px;height:52px;border-radius:14px;background:var(--sky);display:grid;place-items:center}
-.tr .ic svg{width:34px;height:34px}
-.tr p{color:var(--mut);font-size:15px;flex:1}
-.tr .row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.price{font:800 22px "Plus Jakarta Sans",sans-serif;white-space:nowrap}
-.price small{font:500 13px Inter,sans-serif;color:var(--mut);margin-right:4px}
-.dur{font-size:13px;color:var(--mut);white-space:nowrap}
-.alt{background:var(--sky)}
+.hero{background:radial-gradient(900px 520px at 78% 30%,rgba(92,205,245,.22),transparent 60%),radial-gradient(700px 500px at 10% 110%,rgba(23,102,230,.35),transparent 60%),var(--night);color:#fff;position:relative;overflow:hidden;padding-bottom:clamp(110px,10vw,150px)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 70% 40%,#000 20%,transparent 70%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.hero h1 em{font-style:italic;color:var(--cyan)}
+.lead{font-size:18px;color:#bcd0e6;margin:22px 0 30px;max-width:32em}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.search{margin-top:30px;position:relative;max-width:540px}
+.search input[type=search]{width:100%;height:56px;border-radius:16px;border:1px solid rgba(255,255,255,.18);padding:0 18px 0 50px;font-size:16px;background:rgba(255,255,255,.08);color:#fff;backdrop-filter:blur(8px)}
+.search input::placeholder{color:#93a9c2}
+.search svg{position:absolute;z-index:2;left:17px;top:17px;width:22px;height:22px}
+.res{position:absolute;left:0;right:0;top:62px;background:var(--card);color:var(--ink);border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.35);overflow:hidden;z-index:5}
+.res a{display:flex;justify-content:space-between;gap:12px;padding:13px 18px;text-decoration:none;border-top:1px solid var(--line);font-weight:600}
+.res a:first-child{border-top:0}.res a:hover{background:var(--alt)}
+.res span{font-size:13px;color:var(--mut);white-space:nowrap;font-weight:500}
+.col{position:relative;aspect-ratio:1/1;max-width:600px;justify-self:end;width:100%}
+.ph{position:absolute;margin:0;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.12);background:#0c2038}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph1{left:0;top:4%;width:60%;aspect-ratio:545/457;transform:rotate(-4deg)}
+.ph2{right:0;top:0;width:44%;aspect-ratio:443/546;transform:rotate(4deg)}
+.ph3{left:16%;bottom:2%;width:58%;aspect-ratio:536/538;transform:rotate(1.5deg)}
+.ph3 img{object-position:center 40%}
+.chip{position:absolute;right:2%;bottom:12%;background:rgba(255,255,255,.96);color:#0b1b2c;border-radius:18px;padding:16px 18px;box-shadow:0 20px 40px rgba(0,0,0,.35);max-width:250px}
+.chip small{display:flex;align-items:center;gap:8px;color:#566779;font-size:13px;font-weight:600}
+.chip small i{width:8px;height:8px;border-radius:50%;background:#19b37a;box-shadow:0 0 0 4px rgba(25,179,122,.2)}
+.chip b{display:block;font-size:19px;margin:4px 0 6px;font-weight:800}
+.chip a{color:#1766e6;font-weight:700;font-size:14px;text-decoration:none}
+/* info strip */
+.info{position:relative;z-index:3;margin:calc(-1 * clamp(70px,7vw,96px)) auto 0;max-width:1240px;padding-inline:max(5vw,16px)}
+.info .in{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 24px 60px rgba(8,22,39,.12);display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.info .it{padding:22px 24px;display:flex;gap:14px;align-items:flex-start;border-left:1px solid var(--line)}
+.info .it:first-child{border-left:0}
+.info .ico{width:42px;height:42px;border-radius:12px;background:var(--blueS);color:var(--blue);display:grid;place-items:center;flex:none}
+.info .ico svg{width:22px;height:22px}
+.info small{display:block;color:var(--mut);font-size:13px;font-weight:600}
+.info b{display:block;font-size:15px;line-height:1.35}
+/* featured */
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.fc:hover{transform:translateY(-3px);box-shadow:0 24px 50px rgba(8,22,39,.12)}
+.fc .im{aspect-ratio:545/457;overflow:hidden;background:#0c2038;position:relative}
+.fc .im img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.fc .bd{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.fc .cat{font-size:13px;font-weight:700;color:var(--blue)}
+.fc p{color:var(--mut);font-size:15px;flex:1}
+.fc .ft{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px;padding-top:16px;border-top:1px solid var(--line)}
+.price{font-size:26px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.price small{font-size:13px;font-weight:600;color:var(--mut);margin-right:4px;letter-spacing:0}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:8px}
+.sp{padding:26px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
+.sp .n{font-family:"Instrument Serif",serif;font-size:56px;line-height:1;color:var(--blue)}
+.sp h3{margin:14px 0 6px}.sp p{color:var(--mut);font-size:15px}
+.alt{background:var(--alt)}
+/* price list */
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{min-height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:600;font-size:15px}
+.tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.menu{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,3vw,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 56px}
+.grp{break-inside:avoid;margin-bottom:26px}
+.grp h3{font-family:"Instrument Serif",serif;font-weight:400;font-size:30px;margin-bottom:6px}
+.li{display:grid;grid-template-columns:minmax(0,auto) minmax(16px,1fr) auto auto;align-items:baseline;gap:10px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.li:last-child{border-bottom:0}
+.li .nm{font-weight:700}.li .nm small{display:block;font-weight:500;color:var(--mut);font-size:13px}
+.li .dots{border-bottom:2px dotted var(--line);transform:translateY(-5px)}
+.li .pp{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.li .pp small{font-weight:600;color:var(--mut);font-size:12px;margin-right:3px}
+.li button{border:0;background:var(--blueS);color:var(--blue);font-weight:700;font-size:13px;border-radius:999px;min-height:34px;padding:0 12px;cursor:pointer}
+.off{font-size:11px;font-weight:800;color:var(--blue);background:var(--blueS);border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:2px;white-space:nowrap}
 /* booking */
-.book{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,2.5vw,28px)}
-.step{font:700 15px "Plus Jakarta Sans",sans-serif;margin:18px 0 10px}.step:first-child{margin-top:0}
-label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
-select,input[type=text],input[type=tel],input[type=search]{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font-size:16px}
-.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
-.day{flex:none;scroll-snap-align:start;width:68px;padding:8px 0;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-align:center;line-height:1.2}
-.day b{display:block;font:800 22px "Plus Jakarta Sans",sans-serif}.day small{font-size:13px;color:var(--mut)}
-.day.on{background:var(--blue);border-color:var(--blue);color:#fff}.day.on small{color:#d6e7fb}
-.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
-.time{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:600;white-space:nowrap}
-.time.on{background:var(--coral);border-color:var(--coral);color:#fff}
-.time:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.book{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,3vw,34px)}
+.step{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;margin:24px 0 12px}.step:first-child{margin-top:0}
+.step i{width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-style:normal;font-size:13px;display:grid;place-items:center}
+label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+select,input[type=text],input[type=tel],input[type=search]{width:100%;min-height:50px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 16px;font-size:16px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.day{flex:none;scroll-snap-align:start;width:70px;padding:10px 0;border-radius:16px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-align:center;line-height:1.2}
+.day b{display:block;font-size:22px;font-weight:800;margin:2px 0}.day small{font-size:12px;color:var(--mut);font-weight:600}
+.day.on{background:var(--night);border-color:var(--night);color:#fff}.day.on small{color:var(--cyan)}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.time{min-height:46px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:700;white-space:nowrap}
+.time.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.time:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-.ticket{background:var(--blue);color:#fff;border-radius:20px;padding:24px;position:relative;overflow:hidden}
-.ticket h3{font-size:22px;margin-bottom:14px}
-.ticket dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:0 0 18px}
-.ticket dt{color:#bcd6f5;font-size:14px}.ticket dd{margin:0;font-weight:600}
-.ticket .tot{border-top:2px dashed rgba(255,255,255,.35);padding-top:14px;display:flex;justify-content:space-between;align-items:baseline}
-.ticket .tot b{font:800 26px "Plus Jakarta Sans",sans-serif}
-.ok{display:none;margin-top:16px;background:#fff;color:#0a2238;border-radius:14px;padding:14px}
-.ok.show{display:block}.ok b{color:#11795a}
-.err{color:var(--coralInk);font-size:14px;min-height:20px;margin-top:8px}
+.ticket{background:radial-gradient(400px 260px at 100% 0,rgba(92,205,245,.25),transparent 60%),var(--night);color:#fff;border-radius:var(--r);padding:28px;position:sticky;top:96px}
+.ticket h3{font-family:"Instrument Serif",serif;font-weight:400;font-size:32px;margin-bottom:18px}
+.ticket dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;margin:0 0 20px}
+.ticket dt{color:#93a9c2;font-size:14px}.ticket dd{margin:0;font-weight:700}
+.ticket .tot{border-top:1px dashed rgba(255,255,255,.3);padding-top:16px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.ticket .tot b{font-size:28px;font-weight:800}
+.ok{display:none;margin-top:18px;background:#fff;color:#0b1b2c;border-radius:16px;padding:16px}
+.ok.show{display:block}.ok b{color:#0f7a55}
+.err{color:var(--warn);font-size:14px;min-height:22px;margin-top:10px;font-weight:600}
 /* products */
-.pr{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.pr .art{aspect-ratio:5/4;display:block}
-.pr .art svg{width:100%;height:100%;display:block}
-.pr .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.pr{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.pr .art{aspect-ratio:5/4}.pr .art svg{width:100%;height:100%;display:block}
+.pr .bd{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
 .pr p{color:var(--mut);font-size:14px;flex:1}
-.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--coralInk)}
+.pr .ft{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.pr .price{font-size:22px}
+.tag{font-size:13px;font-weight:700;color:var(--blue)}
 /* posts */
-.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
-.po{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.po .cv{aspect-ratio:16/8}.po .cv svg{width:100%;height:100%;display:block}
-.po .bd{padding:16px 18px 20px}.po h3{margin:6px 0 8px}.po p{color:var(--mut);font-size:15px}
-.po .meta{font-size:13px;color:var(--mut)}
-.po details summary{cursor:pointer;color:var(--coralInk);font-weight:600;margin-top:10px;font-size:15px}
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.po{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.po .cv{aspect-ratio:16/9}.po .cv svg{width:100%;height:100%;display:block}
+.po .bd{padding:20px 22px 22px}.po h3{margin:6px 0 8px;font-size:20px}.po p{color:var(--mut);font-size:15px}
+.po .meta{font-size:13px;color:var(--mut);font-weight:600}
+.po details summary{cursor:pointer;color:var(--blue);font-weight:700;margin-top:12px;font-size:15px}
 .po details p{margin-top:8px;color:var(--ink)}
-.empty{padding:28px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:18px}
-/* faq + contact */
-.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 20px}
-.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
-.faq summary{cursor:pointer;font-weight:600}.faq details p{margin-top:8px;color:var(--mut)}
-footer{background:var(--blue2);color:#d6e7fb}
-footer .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px}
-footer h3{color:#fff;margin-bottom:10px}footer p{font-size:15px}
-.wa{position:fixed;right:18px;bottom:18px;z-index:30;display:flex;align-items:center;gap:8px;background:#1aa35a;color:#fff;border-radius:999px;padding:0 18px 0 14px;min-height:52px;text-decoration:none;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.empty{padding:32px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:var(--r);grid-column:1/-1}
+/* faq + visit */
+.fv{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;align-items:start}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";font-size:24px;line-height:1;color:var(--blue)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin-top:10px;color:var(--mut)}
+.visit{background:var(--night);color:#fff;border-radius:var(--r);overflow:hidden}
+.visit>svg{display:block;width:100%;height:auto}
+.visit .bd{padding:24px 26px 28px}
+.visit h3{font-family:"Instrument Serif",serif;font-weight:400;font-size:32px;margin-bottom:10px}
+.visit p{color:#bcd0e6}
+.visit .hrs{display:grid;grid-template-columns:auto auto;justify-content:start;gap:4px 20px;margin:16px 0 22px;font-size:15px}
+.visit .hrs b{color:#fff}
+.visit .acts .btn{flex:1}
+footer{background:var(--night);color:#a9bdd3;padding-bottom:110px}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+footer h4{color:#fff;margin:0 0 12px;font-size:15px}footer p,footer a{font-size:15px}footer a{display:block;text-decoration:none;margin-bottom:6px}footer a:hover{color:#fff}
+footer .logo b{color:#fff}footer .logo small{color:#93a9c2}
+.copy{max-width:1240px;margin:40px auto 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);font-size:13px}
+.wa{position:fixed;right:18px;bottom:18px;z-index:30;display:flex;align-items:center;gap:10px;background:#1faa59;color:#fff;border-radius:999px;padding:0 20px 0 16px;min-height:54px;text-decoration:none;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,.25)}
 .wa svg{width:24px;height:24px}
 /* doctor panel */
-#panel{display:none}
+#panel{display:none;background:var(--alt);min-height:100vh}
 body.adm #site{display:none}body.adm #panel{display:block}body.adm .wa{display:none}
-.ptop{background:var(--blue2);color:#fff}
-.ptop .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px max(5vw,16px);max-width:none}
+.ptop{background:var(--night);color:#fff}
+.ptop .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:14px max(5vw,16px);max-width:none}
+.ptop .logo small{color:#93a9c2}
 .ptabs{display:flex;gap:6px;flex-wrap:wrap}
-.ptabs button{min-height:40px;padding:0 16px;border-radius:999px;border:0;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;font-weight:500}
-.ptabs button.on{background:#fff;color:#0a2238}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:20px 0}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
-.kpi small{color:var(--mut);font-size:14px}.kpi b{display:block;font:800 clamp(26px,3vw,34px) "Plus Jakarta Sans",sans-serif;margin:4px 0 2px;white-space:nowrap}
-.up{color:var(--ok);font-size:13px;font-weight:600}.dn{color:var(--coralInk);font-size:13px;font-weight:600}
+.ptabs button{min-height:42px;padding:0 18px;border-radius:999px;border:0;background:rgba(255,255,255,.08);color:#fff;cursor:pointer;font-weight:600}
+.ptabs button.on{background:#fff;color:var(--night)}
+.ttl{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:22px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.kpi small{color:var(--mut);font-size:14px;font-weight:600}.kpi b{display:block;font-size:clamp(26px,3vw,34px);font-weight:800;letter-spacing:-.02em;margin:4px 0 2px;white-space:nowrap}
+.kpi:first-child{background:var(--night);color:#fff;border-color:var(--night)}.kpi:first-child small{color:#93a9c2}
+.up{color:var(--ok);font-size:13px;font-weight:700}.dn{color:var(--warn);font-size:13px;font-weight:700}
+.kpi:first-child .up{color:#4fd1a5}.kpi:first-child .dn{color:#ff8f84}
 .cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
-.bars{display:grid;gap:10px}
-.bar{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) max-content;gap:10px;align-items:center;font-size:15px}
-.bar .t{height:22px;background:var(--sky);border-radius:6px;overflow:hidden}
-.bar .t i{display:block;height:100%;background:var(--blue);border-radius:6px}
-.bar:first-child .t i{background:var(--coral)}
-.bar span{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
-.fig{position:relative;min-height:280px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-svg text{font-family:Inter,sans-serif}
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) max-content;gap:12px;align-items:center;font-size:15px}
+.bar .t{height:24px;background:var(--blueS);border-radius:8px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--blue);border-radius:8px}
+.bar:first-child .t i{background:linear-gradient(90deg,#1766e6,#5ccdf5)}
+.bar span{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:800}
+.fig{position:relative;min-height:290px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:Manrope,sans-serif}
 .agenda{display:grid;gap:10px}
-.ap{display:grid;grid-template-columns:5.6em minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
-.ap .hr{font:800 20px "Plus Jakarta Sans",sans-serif;white-space:nowrap}
-.ap small{display:block;color:var(--mut);font-size:14px}
-.st{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-size:14px;font-weight:600;white-space:nowrap}
-.st.Confirmada{background:#e3f0ff;color:#0b4f96;border-color:#b9d6f8}.st.Atendida{background:#dff5ec;color:#11795a;border-color:#a9e2c9}.st.Canceló{background:#ffe7e4;color:#c8382a;border-color:#ffc2bb}
-.new{outline:2px solid var(--coral)}
+.ap{display:grid;grid-template-columns:5.8em minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.ap .hr{font-size:22px;font-weight:800;white-space:nowrap;letter-spacing:-.02em}
+.ap .hr small,.ap div small{display:block;color:var(--mut);font-size:13px;font-weight:600;letter-spacing:0}
+.st{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-size:14px;font-weight:700;white-space:nowrap}
+.st.Confirmada{background:#e9f1fe;color:#1766e6;border-color:#c6dafb}.st.Atendida{background:#e2f6ee;color:#0f7a55;border-color:#b2e3cd}.st.Canceló{background:#fde9e7;color:#b23b2e;border-color:#f6c4be}
+.new{box-shadow:0 0 0 2px var(--cyan)}
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
-th{font-size:13px;color:var(--mut);font-weight:600}
-td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.pill{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
-.pill.p{background:#dff5ec;color:#11795a}.pill.d{background:#fff1d6;color:#8a5a00}
-.ttl{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-@media(max-width:900px){.hero .wrap,.book,.cols{grid-template-columns:minmax(0,1fr)}.scene{max-width:520px;margin:0 auto;width:100%}footer .wrap{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.faq,.two{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:1fr}.top .btn{display:none}.ap{grid-template-columns:4.6em minmax(0,1fr)}.ap .st{grid-column:2;justify-self:start}.bar{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) max-content;font-size:14px}.wa span{display:none}.wa{padding:0 14px}table{font-size:13px}th,td{padding:8px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);text-align:left}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.spark{animation:none!important}}
-.spark{animation:tw 3.2s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
-@keyframes tw{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mut);font-weight:700}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}
+.pill{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.pill.p{background:#e2f6ee;color:#0f7a55}.pill.d{background:#fff3db;color:#8a5a00}
+@media(max-width:1000px){.feat,.posts{grid-template-columns:repeat(2,minmax(0,1fr))}.info .in{grid-template-columns:repeat(2,minmax(0,1fr))}.info .it:nth-child(3){border-left:0}.info .it:nth-child(n+3){border-top:1px solid var(--line)}footer .wrap{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.hero .wrap,.book,.cols,.fv,.head{grid-template-columns:minmax(0,1fr)}.col{justify-self:center;max-width:520px}.menu{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.ticket{position:static}.top .btn{display:none}.nav{justify-content:flex-start}}
+@media(max-width:600px){.feat,.posts,.two{grid-template-columns:minmax(0,1fr)}.info .in{grid-template-columns:minmax(0,1fr)}.info .it{border-left:0!important;border-top:1px solid var(--line)}.info .it:first-child{border-top:0}.strip .hide{display:none}.logo small{display:none}.li{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}.li .dots{display:none}.li button{grid-column:2;justify-self:end}.ap{grid-template-columns:4.8em minmax(0,1fr)}.ap .st{grid-column:2;justify-self:start}.bar{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) max-content;font-size:14px}.wa span{display:none}.wa{padding:0 15px}footer .wrap{grid-template-columns:1fr}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);text-align:left}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.fc{transition:none}.glow{animation:none!important}}
+.glow{animation:gl 4s ease-in-out infinite}
+@keyframes gl{0%,100%{box-shadow:0 0 0 4px rgba(25,179,122,.2)}50%{box-shadow:0 0 0 8px rgba(25,179,122,.05)}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="tooth" d="M30 16C18 16 12 26 12 37 12 47 17 52 19 62 21 74 23 88 31 88 38 88 38 70 50 70 62 70 62 88 69 88 77 88 79 74 81 62 83 52 88 47 88 37 88 26 82 16 70 16 62 16 58 20 50 20 42 20 38 16 30 16Z"/></defs></svg>
-<div class="demo">Propuesta de sitio web para CMI. Los precios con la marca «Precio CMI» vienen del catálogo; lo demás es contenido de ejemplo.</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<path id="tooth" d="M30 16C18 16 12 26 12 37 12 47 17 52 19 62 21 74 23 88 31 88 38 88 38 70 50 70 62 70 62 88 69 88 77 88 79 74 81 62 83 52 88 47 88 37 88 26 82 16 70 16 62 16 58 20 50 20 42 20 38 16 30 16Z"/>
+<symbol id="mark" viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="#081627"/><path d="M15.5 12.5c-4.6 0-7 3.8-7 8.2 0 3.8 2 5.6 2.8 9.3.8 4.4 1.6 9.5 4.6 9.5 2.7 0 2.6-6.8 8.1-6.8s5.4 6.8 8.1 6.8c3 0 3.8-5.1 4.6-9.5.8-3.7 2.8-5.5 2.8-9.3 0-4.4-2.4-8.2-7-8.2-3.1 0-4.6 1.6-8.5 1.6s-5.4-1.6-8.5-1.6Z" fill="none" stroke="#5ccdf5" stroke-width="2.6" stroke-linejoin="round"/><path d="M13 22c4 5 18 5 22 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.1 14.9l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 0 1 12 4zm-3.2 4c-.2 0-.6.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.2 5 4.3 2.4.9 2.9.8 3.4.7.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4l-.5-.3-1.9-.9c-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.5-.6.3-.5v-.5l-.9-2.1c-.2-.5-.4-.5-.6-.5h-.5z"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17M8 14h3"/></g></symbol>
+</defs></svg>
+<div class="demo">Propuesta de sitio web para CMI. Las fotos y los precios con la marca «Catálogo CMI» son del doctor; lo demás es contenido de ejemplo.</div>
 
 <div id="site">
+<div class="strip"><div class="wrap"><span>Blvd. Enrique Weddle, frente a AGACH · Choluteca</span><span class="hide">Lun–Vie 8:00 a. m. – 5:00 p. m. · Sáb 8:00 a. m. – 12:00 m.</span><span>WhatsApp <a href="https://wa.me/50489792717" target="_blank" rel="noopener">+504 8979-2717</a></span></div></div>
 <header class="top"><div class="wrap">
-  <a class="logo" href="#inicio"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="26" fill="#0b4f96"/><use href="#tooth" fill="#fff" transform="translate(18 17) scale(.64)"/></svg><span>CMI<small style="display:block;font:500 12px Inter,sans-serif;color:var(--mut);margin-top:2px">Atención Odontológica Integral</small></span></a>
-  <nav class="nav" id="nav">
-    <a href="#tratamientos">Tratamientos</a><a href="#agendar">Agendar</a><a href="#productos">Productos</a><a href="#publicaciones">Publicaciones</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a>
-  </nav>
-  <a class="btn sm ghost" href="#panel">Panel del doctor</a>
+  <a class="logo" href="#inicio"><svg aria-hidden="true"><use href="#mark"/></svg><span><b>CMI</b><small>Atención Odontológica Integral</small></span></a>
+  <nav class="nav" id="nav"><a href="#tratamientos">Tratamientos</a><a href="#precios">Precios</a><a href="#agendar">Agendar</a><a href="#productos">Productos</a><a href="#publicaciones">Publicaciones</a><a href="#visitanos">Visítanos</a></nav>
+  <a class="btn sm" href="#agendar">Agendar cita</a>
 </div></header>
 
 <section class="hero band" id="inicio"><div class="wrap">
   <div>
-    <h1>Tu sonrisa, en buenas manos aquí en Choluteca</h1>
-    <p class="lead">Mira nuestros tratamientos con precio, aparta tu cita en el horario que te quede y consigue tus productos de ortodoncia y cuidado bucal en un solo lugar.</p>
-    <div class="acts"><a class="btn" href="#agendar">Agendar mi cita</a><a class="btn ghost" href="#tratamientos">Ver precios</a></div>
+    <h1>Salva tu diente.<br>Recupera tu <em>sonrisa.</em></h1>
+    <p class="lead">Endodoncia, prótesis, ortodoncia y odontología general en Choluteca. Conoce el precio de cada tratamiento y aparta tu cita en línea, a la hora que te quede.</p>
+    <div class="acts"><a class="btn w" href="#agendar">Agendar mi cita</a><a class="btn line" href="#precios">Ver lista de precios</a></div>
     <div class="search">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#4a5f74" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-      <input id="q" type="search" placeholder="¿Qué necesitas? Brackets, dolor de muela, limpieza…" autocomplete="off" aria-label="Buscar en el sitio">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#93a9c2" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="q" type="search" placeholder="¿Qué necesitas? Nervio, prótesis, brackets…" autocomplete="off" aria-label="Buscar en el sitio">
       <div class="res" id="res" hidden></div>
     </div>
-    <div class="facts"><div><b>Lunes a viernes</b>8:00 a. m. – 5:00 p. m.</div><div><b>Sábados</b>8:00 a. m. – 12:00 m.</div><div><b>Choluteca</b>Blvd. Enrique Weddle, frente a AGACH</div></div>
   </div>
-  <div class="scene">
-    <svg viewBox="0 0 520 440" aria-hidden="true">
-      <defs>
-        <linearGradient id="en" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d4e5f8"/></linearGradient>
-        <linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7fd3"/><stop offset="1" stop-color="#0b4f96"/></linearGradient>
-        <clipPath id="tc"><use href="#tooth"/></clipPath>
-      </defs>
-      <circle cx="290" cy="210" r="196" fill="url(#gl)"/>
-      <circle cx="290" cy="210" r="150" fill="#3c8be0" opacity=".35"/>
-      <ellipse cx="292" cy="398" rx="130" ry="16" fill="#062f5c" opacity=".45"/>
-      <g transform="translate(150 260) rotate(-32)"><rect x="0" y="-9" width="250" height="18" rx="9" fill="#ff6b5b"/><rect x="200" y="-14" width="62" height="28" rx="10" fill="#ff8a7d"/><g fill="#fff">
-        <rect x="206" y="-34" width="7" height="22" rx="3"/><rect x="217" y="-36" width="7" height="24" rx="3"/><rect x="228" y="-36" width="7" height="24" rx="3"/><rect x="239" y="-36" width="7" height="24" rx="3"/><rect x="250" y="-34" width="7" height="22" rx="3"/></g></g>
-      <g transform="translate(160 64) scale(2.62)">
-        <use href="#tooth" fill="url(#en)"/>
-        <g clip-path="url(#tc)"><path d="M58 0H100V100H52C66 76 70 40 58 0Z" fill="#b9d1ec" opacity=".55"/></g>
-        <path d="M24 26C19 30 18 38 20 44" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/>
-        <circle cx="36" cy="44" r="3.4" fill="#0a2238"/><circle cx="64" cy="44" r="3.4" fill="#0a2238"/>
-        <path d="M40 53Q50 61 60 53" stroke="#0a2238" stroke-width="3" stroke-linecap="round" fill="none"/>
-        <circle cx="30" cy="52" r="4" fill="#ff8a7d" opacity=".55"/><circle cx="70" cy="52" r="4" fill="#ff8a7d" opacity=".55"/>
-      </g>
-      <g fill="#fff"><path class="spark" d="M430 92l7 18 18 7-18 7-7 18-7-18-18-7 18-7z"/><path class="spark" style="animation-delay:1.1s" d="M120 120l5 12 12 5-12 5-5 12-5-12-12-5 12-5z"/></g>
-      <path class="spark" style="animation-delay:.6s" d="M448 270l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="#ffd0ca"/>
-      <path d="M400 330c30-10 50-36 46-70" stroke="#ffffff" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" fill="none" opacity=".7"/>
-    </svg>
-    <div class="slot"><small>Próximo espacio libre</small><b id="nextSlot">—</b><br><a href="#agendar">Apartar este horario →</a></div>
+  <div class="col">
+    <figure class="ph ph1"><img src="img/endo-molares-inferiores.jpg" alt="Radiografía de endodoncia en molar inferior, caso de CMI"></figure>
+    <figure class="ph ph2"><img src="img/retenedor-acetato.jpg" alt="Retenedor dental de acetato hecho a medida"></figure>
+    <figure class="ph ph3"><img src="img/protesis-flexible.jpg" alt="Prótesis removible flexible sin ganchos metálicos"></figure>
+    <div class="chip"><small><i class="glow"></i>Próximo espacio libre</small><b id="nextSlot">—</b><a href="#agendar" id="nextGo">Apartar este horario →</a></div>
   </div>
 </div></section>
+<div class="info"><div class="in">
+  <div class="it"><span class="ico"><svg><use href="#i-pin"/></svg></span><div><small>Dirección</small><b>Blvd. Enrique Weddle, frente a AGACH</b></div></div>
+  <div class="it"><span class="ico"><svg><use href="#i-clock"/></svg></span><div><small>Horario</small><b>Lun–Vie 8–5 · Sáb 8–12</b></div></div>
+  <div class="it"><span class="ico"><svg><use href="#i-wa"/></svg></span><div><small>WhatsApp</small><b>+504 8979-2717</b></div></div>
+  <div class="it"><span class="ico"><svg><use href="#i-cal"/></svg></span><div><small>Citas</small><b>Agenda en línea, sin llamar</b></div></div>
+</div></div>
 
 <section class="band" id="tratamientos"><div class="wrap">
-  <div class="head"><div><h2>Tratamientos y precios</h2><p>Precios claros desde el inicio. El costo final se confirma en tu consulta de diagnóstico, según lo que necesites.</p></div>
-    <div class="chips" id="cats"></div></div>
-  <div class="grid" id="trs"></div>
-  <p class="note" style="margin-top:14px">Precios en lempiras (L). Los que llevan «Precio CMI» son del catálogo del doctor; los demás son de ejemplo.</p>
+  <div class="head"><div><p class="kick">Tratamientos destacados</p><h2>Casos reales, precios claros</h2></div><p>Estos son trabajos que el doctor realiza en la clínica, con su precio publicado. Escoge el tuyo y aparta tu cita en un minuto.</p></div>
+  <div class="feat" id="feat"></div>
+</div></section>
+
+<section class="band alt" id="precios"><div class="wrap">
+  <div class="head"><div><p class="kick">Lista de precios</p><h2>Todo lo que hacemos, con su precio</h2></div><div><p style="margin-bottom:16px">Los precios marcados vienen del catálogo de CMI. El costo final se confirma en tu consulta de diagnóstico.</p><div class="tabs" id="cats"></div></div></div>
+  <div class="menu" id="menu"></div>
+  <p class="note" style="margin-top:14px">Precios en lempiras. Los que no llevan la marca «Catálogo CMI» son de ejemplo para la demostración.</p>
+</div></section>
+
+<section class="band" id="como"><div class="wrap">
+  <div class="head"><div><p class="kick">Así de fácil</p><h2>Tu cita en tres pasos</h2></div><p>Sin llamadas ni esperas. El doctor recibe tu cita al instante en su panel y te confirma por WhatsApp.</p></div>
+  <div class="steps">
+    <div class="sp"><div class="n">1</div><h3>Escoge tu tratamiento</h3><p>Revisa qué incluye cada uno y cuánto cuesta antes de venir.</p></div>
+    <div class="sp"><div class="n">2</div><h3>Aparta día y hora</h3><p>Solo ves los horarios libres, así nunca chocas con otra cita.</p></div>
+    <div class="sp"><div class="n">3</div><h3>Te confirmamos</h3><p>Recibes la confirmación por WhatsApp y un recordatorio el día antes.</p></div>
+  </div>
 </div></section>
 
 <section class="band alt" id="agendar"><div class="wrap">
-  <div class="head"><div><h2>Agenda tu cita</h2><p>Escoge el tratamiento, el día y la hora que te queden mejor. Te confirmamos por WhatsApp.</p></div></div>
+  <div class="head"><div><p class="kick">Agenda en línea</p><h2>Aparta tu cita</h2></div><p>Escoge el tratamiento, el día y la hora que te queden mejor. Te confirmamos por WhatsApp.</p></div>
   <div class="book">
     <form class="panel" id="bf" novalidate>
-      <p class="step">1. ¿Qué tratamiento necesitas?</p>
+      <p class="step"><i>1</i>¿Qué tratamiento necesitas?</p>
       <select id="bt" aria-label="Tratamiento"></select>
-      <p class="step">2. Escoge el día</p>
+      <p class="step"><i>2</i>Escoge el día</p>
       <div class="days" id="days"></div>
-      <p class="step">3. Escoge la hora</p>
+      <p class="step"><i>3</i>Escoge la hora</p>
       <div class="times" id="times"></div>
-      <p class="step">4. Tus datos</p>
+      <p class="step"><i>4</i>Tus datos</p>
       <div class="two"><div><label for="bn">Nombre completo</label><input id="bn" type="text" autocomplete="name"></div><div><label for="bp">WhatsApp</label><input id="bp" type="tel" inputmode="tel" placeholder="9999-9999" autocomplete="tel"></div></div>
       <p class="err" id="berr"></p>
-      <button class="btn" style="width:100%;margin-top:6px" type="submit">Confirmar cita</button>
+      <button class="btn" style="width:100%" type="submit">Confirmar cita</button>
     </form>
     <aside class="ticket">
       <h3>Resumen de tu cita</h3>
-      <dl><dt>Tratamiento</dt><dd id="sT">—</dd><dt>Día</dt><dd id="sD">—</dd><dt>Hora</dt><dd id="sH">—</dd><dt>Duración</dt><dd id="sM">—</dd><dt>Lugar</dt><dd>CMI, Blvd. Enrique Weddle, frente a AGACH, Choluteca</dd></dl>
-      <div class="tot"><span>Precio de referencia</span><b id="sP">—</b></div>
+      <dl><dt>Tratamiento</dt><dd id="sT">—</dd><dt>Día</dt><dd id="sD">—</dd><dt>Hora</dt><dd id="sH">—</dd><dt>Duración</dt><dd id="sM">—</dd><dt>Lugar</dt><dd>CMI, Blvd. Enrique Weddle, frente a AGACH</dd></dl>
+      <div class="tot"><span>Precio</span><b id="sP">—</b></div>
       <div class="ok" id="ok"></div>
     </aside>
   </div>
 </div></section>
 
 <section class="band" id="productos"><div class="wrap">
-  <div class="head"><div><h2>Productos de ortodoncia y cuidado bucal</h2><p>Lo mismo que el doctor recomienda en consulta. Pídelo por WhatsApp y lo recoges en la clínica.</p></div><div class="chips" id="pcats"></div></div>
+  <div class="head"><div><p class="kick">Tienda</p><h2>Productos de ortodoncia y cuidado bucal</h2></div><div><p style="margin-bottom:16px">Lo mismo que el doctor recomienda en consulta. Pídelo por WhatsApp y lo recoges en la clínica.</p><div class="tabs" id="pcats"></div></div></div>
   <div class="grid" id="prs"></div>
+  <p class="note" style="margin-top:14px">Productos y precios de ejemplo.</p>
 </div></section>
 
 <section class="band alt" id="publicaciones"><div class="wrap">
-  <div class="head"><div><h2>Publicaciones del doctor</h2><p>Consejos, novedades y respuestas a lo que más nos preguntan.</p></div>
-    <div style="width:min(100%,320px)"><input id="pq" type="search" placeholder="Buscar publicaciones" aria-label="Buscar publicaciones"></div></div>
+  <div class="head"><div><p class="kick">Publicaciones del doctor</p><h2>Consejos para tu salud bucal</h2></div><div><p style="margin-bottom:16px">Respuestas a lo que más nos preguntan en consulta.</p><input id="pq" type="search" placeholder="Buscar publicaciones" aria-label="Buscar publicaciones"></div></div>
   <div class="posts" id="pos"></div>
 </div></section>
 
-<section class="band" id="preguntas"><div class="wrap">
-  <div class="head"><div><h2>Preguntas frecuentes</h2></div></div>
-  <div class="faq" id="faq"></div>
+<section class="band" id="visitanos"><div class="wrap fv">
+  <div><p class="kick">Preguntas frecuentes</p><h2 style="margin-bottom:18px">Antes de tu visita</h2><div class="faq" id="faq"></div></div>
+  <div class="visit">
+    <svg viewBox="0 0 400 170" aria-hidden="true"><defs><linearGradient id="vg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c2038"/><stop offset="1" stop-color="#123a66"/></linearGradient></defs><rect width="400" height="170" fill="url(#vg)"/><g stroke="rgba(255,255,255,.07)"><path d="M0 40h400M0 85h400M0 130h400M80 0v170M160 0v170M240 0v170M320 0v170"/></g><path d="M-10 120C80 104 150 70 230 78S350 60 410 40" stroke="#5ccdf5" stroke-width="10" fill="none" opacity=".35" stroke-linecap="round"/><path d="M-10 120C80 104 150 70 230 78S350 60 410 40" stroke="#fff" stroke-width="2" fill="none" stroke-dasharray="6 8" opacity=".6"/><circle cx="230" cy="78" r="34" fill="#5ccdf5" opacity=".15"/><circle cx="230" cy="78" r="18" fill="#5ccdf5" opacity=".3"/><g transform="translate(212 46)"><path d="M18 52s16-14 16-27A16 16 0 0 0 2 25c0 13 16 27 16 27z" fill="#fff"/><circle cx="18" cy="24" r="6" fill="#1766e6"/></g></svg>
+    <div class="bd"><h3>Visítanos</h3><p>Blvd. Enrique Weddle, frente a AGACH, Choluteca, Honduras.</p>
+      <div class="hrs"><b>Lunes a viernes</b><span>8:00 a. m. – 5:00 p. m.</span><b>Sábados</b><span>8:00 a. m. – 12:00 m.</span></div>
+      <div class="acts"><a class="btn w" href="https://www.google.com/maps/search/?api=1&query=Boulevard%20Enrique%20Weddle%20AGACH%20Choluteca%20Honduras" target="_blank" rel="noopener">Cómo llegar</a><a class="btn line" href="https://wa.me/50489792717" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Escribir</a></div>
+      <p class="note" style="color:#93a9c2;margin-top:12px">Horario de ejemplo, por confirmar con el doctor.</p></div>
+  </div>
 </div></section>
 
-<footer class="band" id="contacto"><div class="wrap">
-  <div><a class="logo" href="#inicio" style="color:#fff;margin-bottom:12px"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="26" fill="#fff"/><use href="#tooth" fill="#0b4f96" transform="translate(18 17) scale(.64)"/></svg>CMI · Atención Odontológica Integral</a>
-    <p>Endodoncia, prótesis, ortodoncia y odontología general en Choluteca, Honduras.</p><p style="margin-top:14px"><a class="btn" href="#agendar">Agendar mi cita</a></p></div>
-  <div><h3>Visítanos</h3><p>Blvd. Enrique Weddle, frente a AGACH<br>Choluteca, Honduras</p><p style="margin-top:10px">Lun–Vie 8:00 a. m. – 5:00 p. m.<br>Sáb 8:00 a. m. – 12:00 m.</p></div>
-  <div><h3>Escríbenos</h3><p>WhatsApp: +504 8979-2717</p><p style="margin-top:10px"><a href="#panel">Acceso del doctor</a></p></div>
-</div></footer>
-<a class="wa" id="wa" href="https://wa.me/50489792717" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.1 14.9l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 0 1 12 4zm-3.2 4c-.2 0-.6.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.2 5 4.3 2.4.9 2.9.8 3.4.7.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4l-.5-.3-1.9-.9c-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.5-.6.3-.5v-.5l-.9-2.1c-.2-.5-.4-.5-.6-.5h-.5z"/></svg><span>Escríbenos</span></a>
+<footer class="band"><div class="wrap">
+  <div><a class="logo" href="#inicio" style="margin-bottom:14px"><svg aria-hidden="true"><use href="#mark"/></svg><span><b>CMI</b><small>Atención Odontológica Integral</small></span></a><p>Odontología integral en Choluteca, Honduras, con precios publicados y citas en línea.</p></div>
+  <div><h4>Tratamientos</h4><a href="#tr-emi">Endodoncia</a><a href="#tr-pfl">Prótesis flexible</a><a href="#tr-ret">Retenedores</a><a href="#precios">Lista de precios</a></div>
+  <div><h4>Pacientes</h4><a href="#agendar">Agendar cita</a><a href="#productos">Productos</a><a href="#publicaciones">Publicaciones</a><a href="#visitanos">Preguntas</a></div>
+  <div><h4>Contacto</h4><a href="https://wa.me/50489792717" target="_blank" rel="noopener">WhatsApp +504 8979-2717</a><p>Blvd. Enrique Weddle, frente a AGACH</p><a href="#panel" style="margin-top:10px">Acceso del doctor</a></div>
+</div><p class="copy">© 2026 CMI Atención Odontológica Integral · Choluteca, Honduras</p></footer>
+<a class="wa" href="https://wa.me/50489792717" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Escríbenos</span></a>
 </div>
 
 <div id="panel">
   <div class="ptop"><div class="wrap">
-    <a class="logo" href="#inicio" style="color:#fff"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="26" fill="#fff"/><use href="#tooth" fill="#0b4f96" transform="translate(18 17) scale(.64)"/></svg>Panel del doctor</a>
+    <a class="logo" href="#inicio"><svg aria-hidden="true"><use href="#mark"/></svg><span><b>CMI</b><small>Panel del doctor</small></span></a>
     <div class="ptabs" id="ptabs"><button data-t="res" class="on">Resumen</button><button data-t="age">Agenda</button><button data-t="tra">Trabajos</button></div>
-    <a class="btn sm" href="#inicio">Ver sitio público</a>
+    <a class="btn sm w" href="#inicio">Ver sitio público</a>
   </div></div>
-  <section class="band" style="padding-top:24px"><div class="wrap">
+  <section class="band" style="padding-top:32px"><div class="wrap">
     <div id="t-res">
-      <div class="ttl"><h2 id="rTitle">Resumen</h2><div style="width:min(100%,220px)"><select id="mon" aria-label="Mes"></select></div></div>
+      <div class="ttl"><h2 id="rTitle">Resumen</h2><div style="width:min(100%,230px)"><select id="mon" aria-label="Mes"></select></div></div>
       <div class="kpis" id="kpis"></div>
       <div class="cols">
         <div class="panel"><div class="ttl"><h3 id="topT">Trabajos más realizados</h3></div><div class="bars" id="top"></div></div>
-        <div class="panel"><div class="ttl"><h3>Ingresos por mes</h3><span class="note">lempiras</span></div><div class="fig" id="fig"><svg id="ch"></svg></div></div>
+        <div class="panel"><div class="ttl"><h3>Ingresos por mes</h3><span class="note">lempiras</span></div><div class="fig"><svg id="ch"></svg></div></div>
       </div>
       <div class="cols" style="margin-top:16px">
-        <div class="panel"><h3 style="margin-bottom:14px">Productos más vendidos</h3><div class="bars" id="topP"></div></div>
-        <div class="panel"><h3 style="margin-bottom:10px">Lo que dicen los números</h3><div id="insight" style="color:var(--mut)"></div></div>
+        <div class="panel"><h3 style="margin-bottom:16px">Productos más vendidos</h3><div class="bars" id="topP"></div></div>
+        <div class="panel"><h3 style="margin-bottom:12px">Lo que dicen los números</h3><div id="insight" style="color:var(--mut)"></div></div>
       </div>
       <p class="note" style="margin-top:14px">Datos de ejemplo generados para la demostración.</p>
     </div>
     <div id="t-age" hidden>
       <div class="ttl"><h2 id="aTitle">Agenda de hoy</h2><span class="note">Toca el estado para cambiarlo</span></div>
       <div class="agenda" id="ag"></div>
-      <h3 style="margin:28px 0 12px">Próximas citas</h3>
+      <h3 style="margin:30px 0 12px">Próximas citas</h3>
       <div class="agenda" id="ag2"></div>
     </div>
     <div id="t-tra" hidden>
-      <div class="ttl"><h2>Trabajos registrados</h2><div style="width:min(100%,280px)"><input id="tq" type="search" placeholder="Buscar paciente o trabajo" aria-label="Buscar trabajos"></div></div>
+      <div class="ttl"><h2>Trabajos registrados</h2><div style="width:min(100%,300px)"><input id="tq" type="search" placeholder="Buscar paciente o trabajo" aria-label="Buscar trabajos"></div></div>
       <div class="panel scroll"><table class="stack"><thead><tr><th>Fecha</th><th>Paciente</th><th>Trabajo</th><th>Monto</th><th>Pago</th></tr></thead><tbody id="tb"></tbody></table></div>
     </div>
   </div></section>
@@ -321,123 +393,107 @@ const WA='50489792717';
 const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
 const DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
 const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const cap=s=>s[0].toUpperCase()+s.slice(1);
 const hr=h=>{const H=Math.floor(h),m=h%1?'30':'00';return (H>12?H-12:H)+':'+m+(H<12?' a. m.':H===12?' m.':' p. m.')};
 const fd=d=>DIAS[d.getDay()]+' '+d.getDate()+' de '+MES[d.getMonth()];
 let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 
 const ENDO='Las endodoncias son la última oportunidad para salvar tus dientes dañados cuando presentan una infección, dejándolos completamente rehabilitados y libres de caries.';
 const TR=[
- {id:'con',n:'Consulta y diagnóstico',c:'Prevención',p:300,m:30,t:'Revisión completa, plan de tratamiento y presupuesto por escrito.',k:'eye'},
- {id:'lim',n:'Limpieza dental',c:'Prevención',p:700,m:45,t:'Remoción de sarro y placa con ultrasonido, pulido y flúor.',k:'spark'},
- {id:'sel',n:'Sellantes (por pieza)',c:'Prevención',p:350,m:20,t:'Protegen las muelas de niños y jóvenes contra las caries.',k:'shield'},
- {id:'res',n:'Resina (calza)',c:'Restauración',p:800,m:45,t:'Restauración del color del diente para caries pequeñas y medianas.',k:'dot'},
- {id:'cor',n:'Corona',c:'Restauración',p:6000,m:60,d:1,t:'Cubre y protege un diente muy dañado o después de una endodoncia.',k:'crown'},
- {id:'eant',n:'Endodoncia de incisivos y caninos',c:'Endodoncia',p:null,e:3000,m:60,t:ENDO,k:'root',a:'endo',r:'inc'},
- {id:'epre',n:'Endodoncia de premolares',c:'Endodoncia',p:3700,ok:1,m:75,t:ENDO,k:'root',a:'endo',r:'pre'},
- {id:'emi',n:'Endodoncia de molares inferiores',c:'Endodoncia',p:5000,ok:1,m:90,t:ENDO,k:'root',a:'endo',r:'inf'},
- {id:'ems',n:'Endodoncia de molares superiores',c:'Endodoncia',p:6000,ok:1,m:90,t:ENDO,k:'root',a:'endo',r:'sup'},
- {id:'pfl',n:'Prótesis removible flexible',c:'Prótesis',p:7000,ok:1,m:45,t:'Recupera tu sonrisa con una prótesis libre de ganchos metálicos, de alta estética y funcionalidad.',k:'plus',a:'flex'},
- {id:'bla',n:'Blanqueamiento',c:'Estética',p:3500,m:75,t:'Aclara varios tonos en una sesión en clínica, con kit para casa.',k:'star'},
- {id:'car',n:'Carillas (por pieza)',c:'Estética',p:5500,m:60,d:1,t:'Corrigen forma, color y pequeños espacios entre dientes.',k:'star'},
- {id:'ort',n:'Ortodoncia con brackets',c:'Ortodoncia',p:8000,m:60,d:1,t:'Colocación de brackets metálicos. Control mensual desde L 800.',k:'brace'},
- {id:'ctl',n:'Control de ortodoncia',c:'Ortodoncia',p:800,m:30,t:'Cambio de ligas y ajuste mensual de tus brackets.',k:'brace'},
- {id:'ret',n:'Retenedor dental de acetato',c:'Ortodoncia',p:1500,ok:1,m:30,t:'Retenedor transparente hecho a tu medida, para después del tratamiento de ortodoncia.',k:'shield',a:'ret'},
- {id:'ext',n:'Extracción simple',c:'Cirugía',p:600,m:30,t:'Retiro de piezas que no se pueden salvar, con anestesia local.',k:'plus'},
- {id:'cor3',n:'Extracción de cordal',c:'Cirugía',p:2500,m:60,d:1,t:'Retiro de muelas del juicio que causan dolor o molestias.',k:'plus'}
+ {id:'emi',n:'Endodoncia de molares inferiores',c:'Endodoncia',p:5000,ok:1,m:90,t:ENDO,img:'endo-molares-inferiores'},
+ {id:'ems',n:'Endodoncia de molares superiores',c:'Endodoncia',p:6000,ok:1,m:90,t:ENDO,img:'endo-molares-superiores'},
+ {id:'epre',n:'Endodoncia de premolares',c:'Endodoncia',p:3700,ok:1,m:75,t:ENDO,img:'endo-premolares'},
+ {id:'eant',n:'Endodoncia de incisivos y caninos',c:'Endodoncia',p:null,e:3000,m:60,t:ENDO,img:'endo-incisivos-caninos'},
+ {id:'pfl',n:'Prótesis removible flexible',c:'Prótesis',p:7000,ok:1,m:45,t:'Recupera tu sonrisa con una prótesis libre de ganchos metálicos, de alta estética y funcionalidad.',img:'protesis-flexible'},
+ {id:'ret',n:'Retenedor dental de acetato',c:'Ortodoncia',p:1500,ok:1,m:30,t:'Retenedor transparente hecho a tu medida, para después del tratamiento de ortodoncia.',img:'retenedor-acetato'},
+ {id:'con',n:'Consulta y diagnóstico',c:'General',p:300,m:30,t:'Revisión completa, plan de tratamiento y presupuesto por escrito.'},
+ {id:'lim',n:'Limpieza dental',c:'General',p:700,m:45,t:'Sarro y placa con ultrasonido, pulido y flúor.'},
+ {id:'sel',n:'Sellantes (por pieza)',c:'General',p:350,m:20,t:'Protección contra caries para niños y jóvenes.'},
+ {id:'res',n:'Resina (calza)',c:'General',p:800,m:45,t:'Restauración del color del diente.'},
+ {id:'ext',n:'Extracción simple',c:'General',p:600,m:30,t:'Con anestesia local.'},
+ {id:'cor3',n:'Extracción de cordal',c:'General',p:2500,m:60,d:1,t:'Muelas del juicio.'},
+ {id:'cor',n:'Corona',c:'Prótesis',p:6000,m:60,d:1,t:'Protege un diente muy dañado o con endodoncia.'},
+ {id:'ort',n:'Ortodoncia con brackets',c:'Ortodoncia',p:8000,m:60,d:1,t:'Brackets metálicos. Control mensual aparte.'},
+ {id:'ctl',n:'Control de ortodoncia',c:'Ortodoncia',p:800,m:30,t:'Cambio de ligas y ajuste mensual.'},
+ {id:'bla',n:'Blanqueamiento',c:'Estética',p:3500,m:75,t:'En clínica, con kit para casa.'},
+ {id:'car',n:'Carillas (por pieza)',c:'Estética',p:5500,m:60,d:1,t:'Corrigen forma, color y espacios.'}
 ];
 const val=t=>t.p||t.e;
 const PV=t=>t.p?(t.d?'desde ':'')+L(t.p):'Precio a consultar';
+const PH=t=>t.p?(t.d?'<small>desde</small>':'')+L(t.p):'<small>Precio a consultar</small>';
 
+const C1=['#1766e6','#0b3d91','#edf3fd'],C2=['#22b8e6','#0a7fa8','#e9f8fd'],C3=['#0c2038','#1766e6','#eef2f7'];
 const PR=[
- {n:'Cepillo de ortodoncia',c:'Ortodoncia',p:120,k:'brush',col:['#2f7fd3','#0b4f96','#e8f2ff'],t:'Cerdas en forma de V para limpiar alrededor de los brackets.'},
- {n:'Cepillos interdentales',c:'Ortodoncia',p:180,k:'inter',col:['#ff6b5b','#c8382a','#ffeceb'],t:'Paquete de 6. Llegan debajo del arco y entre los dientes.'},
- {n:'Cera para brackets',c:'Ortodoncia',p:90,k:'wax',col:['#7a5af5','#4b32b8','#efeaff'],t:'Alivia roces y llagas cuando los brackets lastiman.'},
- {n:'Kit de ortodoncia',c:'Ortodoncia',p:350,k:'kit',col:['#0b4f96','#082c55','#e8f2ff'],t:'Cepillo, interdentales, cera, hilo y espejo en un estuche.'},
- {n:'Hilo dental con cera',c:'Cuidado diario',p:85,k:'floss',col:['#14a3a0','#0b6e6c','#e2f7f6'],t:'50 metros. Se desliza fácil entre dientes apretados.'},
- {n:'Enjuague bucal sin alcohol',c:'Cuidado diario',p:160,k:'bottle',col:['#2fb4e8','#0b6f9b','#e4f6fd'],t:'500 ml. Aliento fresco sin ardor, apto para encías sensibles.'},
- {n:'Pasta para dientes sensibles',c:'Cuidado diario',p:140,k:'tube',col:['#ff6b5b','#c8382a','#ffeceb'],t:'Con flúor. Reduce la sensibilidad al frío y al calor.'},
- {n:'Irrigador bucal',c:'Equipos',p:1200,k:'irr',col:['#0b4f96','#082c55','#e8f2ff'],t:'Chorro de agua a presión. Ideal para brackets e implantes.'}
+ {n:'Cepillo de ortodoncia',c:'Ortodoncia',p:120,k:'brush',col:C1,t:'Cerdas en forma de V para limpiar alrededor de los brackets.'},
+ {n:'Cepillos interdentales',c:'Ortodoncia',p:180,k:'inter',col:C2,t:'Paquete de 6. Llegan debajo del arco y entre los dientes.'},
+ {n:'Cera para brackets',c:'Ortodoncia',p:90,k:'wax',col:C3,t:'Alivia roces y llagas cuando los brackets lastiman.'},
+ {n:'Kit de ortodoncia',c:'Ortodoncia',p:350,k:'kit',col:C1,t:'Cepillo, interdentales, cera, hilo y espejo en un estuche.'},
+ {n:'Hilo dental con cera',c:'Cuidado diario',p:85,k:'floss',col:C2,t:'50 metros. Se desliza fácil entre dientes apretados.'},
+ {n:'Enjuague bucal sin alcohol',c:'Cuidado diario',p:160,k:'bottle',col:C1,t:'500 ml. Aliento fresco sin ardor, apto para encías sensibles.'},
+ {n:'Pasta para dientes sensibles',c:'Cuidado diario',p:140,k:'tube',col:C3,t:'Con flúor. Reduce la sensibilidad al frío y al calor.'},
+ {n:'Irrigador bucal',c:'Equipos',p:1200,k:'irr',col:C2,t:'Chorro de agua a presión. Ideal para brackets e implantes.'}
 ];
 const PO=[
- {t:'Cómo cuidar tus brackets los primeros días',c:'Ortodoncia',f:'28 nov 2026',k:'brace',r:'Las primeras semanas es normal sentir presión. Come cosas suaves, usa cera donde roce y cepíllate después de cada comida con un cepillo de ortodoncia.'},
- {t:'¿Cada cuánto debo hacerme una limpieza?',c:'Prevención',f:'15 nov 2026',k:'spark',r:'Para la mayoría de personas, cada seis meses. Si usas brackets, fumas o tus encías sangran, conviene cada tres o cuatro meses.'},
- {t:'Dolor de muela: qué hacer mientras llegas a la clínica',c:'Urgencias',f:'2 nov 2026',k:'plus',r:'Enjuágate con agua tibia y sal, evita lo muy frío o caliente y no pongas aspirina sobre la encía. Escríbenos para darte el primer espacio libre.'},
- {t:'Primera visita de los niños al dentista',c:'Niños',f:'20 oct 2026',k:'shield',r:'Lo ideal es al salir el primer diente o antes del año. Una visita temprana y tranquila evita miedos y detecta caries a tiempo.'},
- {t:'Blanqueamiento: lo que debes saber antes',c:'Estética',f:'8 oct 2026',k:'star',r:'Primero revisamos que no haya caries ni sensibilidad. Las resinas y coronas no cambian de color, por eso lo planificamos juntos.'},
- {t:'Hilo dental o irrigador: ¿cuál conviene?',c:'Prevención',f:'25 sep 2026',k:'dot',r:'El hilo sigue siendo la base. El irrigador ayuda mucho con brackets, puentes o implantes, pero no lo reemplaza del todo.'}
+ {t:'Endodoncia: por qué salvar el diente vale la pena',c:'Endodoncia',f:'30 nov 2026',k:'root',r:'Un diente propio tratado a tiempo dura muchos años. Si aparece dolor intenso, sensibilidad que no se quita o hinchazón, es momento de revisarlo.'},
+ {t:'Cómo cuidar tus brackets los primeros días',c:'Ortodoncia',f:'18 nov 2026',k:'brace',r:'Las primeras semanas es normal sentir presión. Come cosas suaves, usa cera donde roce y cepíllate después de cada comida con un cepillo de ortodoncia.'},
+ {t:'Prótesis flexible o con ganchos: diferencias',c:'Prótesis',f:'5 nov 2026',k:'plus',r:'La flexible no lleva ganchos metálicos visibles, se adapta a la encía y es más cómoda. En consulta revisamos cuál conviene según tus piezas.'},
+ {t:'¿Cada cuánto debo hacerme una limpieza?',c:'General',f:'22 oct 2026',k:'spark',r:'Para la mayoría de personas, cada seis meses. Si usas brackets o tus encías sangran, conviene cada tres o cuatro meses.'},
+ {t:'Usa tu retenedor y tus dientes no se mueven',c:'Ortodoncia',f:'10 oct 2026',k:'shield',r:'Al quitar los brackets los dientes tienden a regresar. El retenedor de acetato se usa como te indique el doctor, sobre todo de noche.'},
+ {t:'Dolor de muela: qué hacer mientras llegas',c:'General',f:'28 sep 2026',k:'dot',r:'Enjuágate con agua tibia y sal, evita lo muy frío o caliente y no pongas aspirina sobre la encía. Escríbenos para darte el primer espacio libre.'}
 ];
 const FAQ=[
- ['¿Cuánto cuesta la primera consulta?','La consulta de diagnóstico cuesta L 300 e incluye revisión completa y tu presupuesto por escrito.'],
- ['¿Puedo pagar en cuotas?','Sí, los tratamientos largos como la ortodoncia se pagan con una prima y mensualidades.'],
+ ['¿Cuánto cuesta la primera consulta?','La consulta de diagnóstico incluye revisión completa y tu presupuesto por escrito. Su precio aparece en la lista de precios.'],
+ ['¿La endodoncia duele?','Se realiza con anestesia local. Lo normal es sentir alivio, porque se elimina la infección que causa el dolor.'],
+ ['¿Puedo pagar en cuotas?','Los tratamientos largos, como la ortodoncia, pueden pagarse con prima y mensualidades. Consúltalo con el doctor.'],
  ['¿Atienden urgencias?','Escríbenos por WhatsApp y te damos el primer espacio disponible del día.'],
- ['¿Cuánto dura una ortodoncia?','Normalmente entre 12 y 24 meses, según cada caso. Lo vemos en tu consulta.'],
- ['¿Atienden niños?','Sí, desde los primeros dientes: limpiezas, sellantes y revisiones.'],
- ['¿Cómo pido un producto?','Toca «Pedir por WhatsApp» en el producto y lo dejamos apartado para que lo recojas.']
+ ['¿Cómo pido un producto?','Toca «Pedir» en el producto y lo dejamos apartado para que lo recojas.']
 ];
 
-/* icons */
+/* small illustrations (products, post covers) */
 const TOOTH='<use href="#tooth"/>';
-const OV={eye:'<circle cx="74" cy="74" r="20" fill="#ff6b5b"/><circle cx="74" cy="74" r="7" fill="#fff"/>',spark:'<path d="M76 52l6 16 16 6-16 6-6 16-6-16-16-6 16-6z" fill="#ff6b5b"/>',shield:'<path d="M74 54l20 7v13c0 12-9 20-20 24-11-4-20-12-20-24V61z" fill="#ff6b5b"/>',dot:'<circle cx="40" cy="40" r="12" fill="#ff6b5b"/>',root:'<path d="M34 60v30M66 60v30" stroke="#ff6b5b" stroke-width="7" stroke-linecap="round"/>',crown:'<path d="M18 30l14 12 18-20 18 20 14-12-6 30H24z" fill="#ff6b5b"/>',star:'<path d="M74 50l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#ff6b5b"/>',brace:'<path d="M8 50h84" stroke="#ff6b5b" stroke-width="5"/><rect x="26" y="42" width="14" height="16" rx="3" fill="#ff6b5b"/><rect x="60" y="42" width="14" height="16" rx="3" fill="#ff6b5b"/>',plus:'<circle cx="74" cy="74" r="20" fill="#ff6b5b"/><path d="M74 64v20M64 74h20" stroke="#fff" stroke-width="5" stroke-linecap="round"/>'};
-const ic=k=>`<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#0b4f96">${TOOTH}</g>${OV[k]||''}</svg>`;
-
+const OV={spark:'<path d="M76 52l6 16 16 6-16 6-6 16-6-16-16-6 16-6z" fill="#5ccdf5"/>',shield:'<path d="M74 54l20 7v13c0 12-9 20-20 24-11-4-20-12-20-24V61z" fill="#5ccdf5"/>',dot:'<circle cx="40" cy="40" r="12" fill="#5ccdf5"/>',root:'<path d="M34 64v28M66 64v28" stroke="#5ccdf5" stroke-width="7" stroke-linecap="round"/>',brace:'<path d="M8 50h84" stroke="#5ccdf5" stroke-width="5"/><rect x="26" y="42" width="14" height="16" rx="3" fill="#5ccdf5"/><rect x="60" y="42" width="14" height="16" rx="3" fill="#5ccdf5"/>',plus:'<circle cx="74" cy="74" r="20" fill="#5ccdf5"/><path d="M74 64v20M64 74h20" stroke="#081627" stroke-width="5" stroke-linecap="round"/>'};
 const PS={
- tube:(c,d)=>`<g transform="rotate(-16 100 82)"><rect x="34" y="62" width="112" height="40" rx="10" fill="${c}"/><rect x="28" y="60" width="14" height="44" rx="3" fill="${d}"/><rect x="58" y="72" width="62" height="20" rx="5" fill="#fff" opacity=".92"/><rect x="64" y="79" width="36" height="6" rx="3" fill="${c}"/><rect x="146" y="68" width="26" height="28" rx="6" fill="#fff"/><rect x="146" y="68" width="26" height="28" rx="6" fill="none" stroke="${d}" stroke-width="2"/><rect x="40" y="65" width="100" height="6" rx="3" fill="#fff" opacity=".3"/></g>`,
- bottle:(c,d)=>`<rect x="82" y="14" width="36" height="20" rx="5" fill="${d}"/><rect x="88" y="32" width="24" height="12" fill="${d}" opacity=".7"/><rect x="66" y="42" width="68" height="104" rx="18" fill="${c}"/><rect x="74" y="74" width="52" height="44" rx="8" fill="#fff" opacity=".93"/><path d="M84 92h32M84 102h20" stroke="${c}" stroke-width="5" stroke-linecap="round"/><rect x="74" y="50" width="9" height="88" rx="4.5" fill="#fff" opacity=".35"/>`,
- brush:(c,d)=>`<g transform="rotate(-28 100 84)"><rect x="18" y="80" width="128" height="14" rx="7" fill="${c}"/><rect x="40" y="83" width="60" height="5" rx="2.5" fill="#fff" opacity=".35"/><rect x="140" y="76" width="42" height="22" rx="8" fill="${d}"/>${[0,1,2,3,4,5].map(i=>`<rect x="${144+i*6}" y="${i%2?58:62}" width="4.5" height="${i%2?20:16}" rx="2" fill="#fff"/>`).join('')}</g>`,
+ tube:(c,d)=>`<g transform="rotate(-16 100 82)"><rect x="34" y="62" width="112" height="40" rx="10" fill="${c}"/><rect x="28" y="60" width="14" height="44" rx="3" fill="${d}"/><rect x="58" y="72" width="62" height="20" rx="5" fill="#fff" opacity=".92"/><rect x="64" y="79" width="36" height="6" rx="3" fill="#5ccdf5"/><rect x="146" y="68" width="26" height="28" rx="6" fill="#fff" stroke="${d}" stroke-width="2"/><rect x="40" y="65" width="100" height="6" rx="3" fill="#fff" opacity=".25"/></g>`,
+ bottle:(c,d)=>`<rect x="82" y="14" width="36" height="20" rx="5" fill="${d}"/><rect x="88" y="32" width="24" height="12" fill="${d}" opacity=".7"/><rect x="66" y="42" width="68" height="104" rx="18" fill="${c}"/><rect x="74" y="74" width="52" height="44" rx="8" fill="#fff" opacity=".93"/><path d="M84 92h32M84 102h20" stroke="${c}" stroke-width="5" stroke-linecap="round"/><rect x="74" y="50" width="9" height="88" rx="4.5" fill="#fff" opacity=".3"/>`,
+ brush:(c,d)=>`<g transform="rotate(-28 100 84)"><rect x="18" y="80" width="128" height="14" rx="7" fill="${c}"/><rect x="40" y="83" width="60" height="5" rx="2.5" fill="#fff" opacity=".3"/><rect x="140" y="76" width="42" height="22" rx="8" fill="${d}"/>${[0,1,2,3,4,5].map(i=>`<rect x="${144+i*6}" y="${i%2?58:62}" width="4.5" height="${i%2?20:16}" rx="2" fill="${i%2?'#5ccdf5':'#fff'}"/>`).join('')}</g>`,
  inter:(c,d)=>[0,1,2].map(i=>`<g transform="translate(${52+i*36} ${30+i*6}) rotate(${-12+i*10})"><rect x="-8" y="60" width="16" height="56" rx="6" fill="${i==1?d:c}"/><rect x="-1.5" y="18" width="3" height="44" fill="#9db2c7"/>${[0,1,2,3,4,5].map(j=>`<rect x="-7" y="${20+j*6}" width="14" height="3" rx="1.5" fill="#fff" stroke="${d}" stroke-width=".6"/>`).join('')}</g>`).join(''),
- wax:(c,d)=>`<rect x="46" y="44" width="108" height="76" rx="18" fill="${c}"/><rect x="46" y="44" width="108" height="24" rx="12" fill="${d}"/><rect x="60" y="78" width="80" height="30" rx="8" fill="#fff" opacity=".9"/>${[0,1,2,3].map(i=>`<rect x="${66+i*18}" y="83" width="12" height="20" rx="4" fill="#f4efe1" stroke="#e2dac4"/>`).join('')}<rect x="54" y="72" width="8" height="40" rx="4" fill="#fff" opacity=".3"/>`,
- kit:(c,d)=>`<g transform="rotate(-18 120 60)"><rect x="98" y="20" width="12" height="70" rx="6" fill="#ff6b5b"/><rect x="96" y="12" width="16" height="16" rx="4" fill="#fff"/></g><path d="M40 62Q100 48 160 62L154 132Q100 144 46 132Z" fill="${c}"/><path d="M42 64Q100 52 158 64" stroke="#fff" stroke-width="4" stroke-dasharray="6 5" fill="none"/><circle cx="158" cy="64" r="7" fill="#fff"/><g transform="translate(78 82) scale(.44)" fill="#fff">${TOOTH}</g>`,
- floss:(c,d)=>`<path d="M140 74C170 70 178 100 168 128" stroke="#fff" stroke-width="2.5" fill="none" stroke-dasharray="1 0"/><circle cx="100" cy="86" r="50" fill="${c}"/><circle cx="100" cy="86" r="34" fill="#fff" opacity=".92"/><circle cx="100" cy="86" r="20" fill="${c}" opacity=".25"/><rect x="132" y="66" width="18" height="12" rx="3" fill="${d}"/><path d="M62 60A50 50 0 0 1 92 38" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".5"/>`,
- irr:(c,d)=>`<rect x="56" y="96" width="88" height="44" rx="14" fill="${c}"/><rect x="62" y="38" width="66" height="64" rx="12" fill="#cfe6fb"/><rect x="62" y="62" width="66" height="40" rx="10" fill="#7fbcf0"/><rect x="68" y="44" width="8" height="52" rx="4" fill="#fff" opacity=".5"/><circle cx="100" cy="118" r="7" fill="#fff"/><g transform="rotate(14 150 80)"><rect x="142" y="38" width="16" height="84" rx="8" fill="#fff" stroke="${d}" stroke-width="2"/><rect x="148" y="16" width="4" height="24" rx="2" fill="${d}"/></g>`
+ wax:(c,d)=>`<rect x="46" y="44" width="108" height="76" rx="18" fill="${c}"/><rect x="46" y="44" width="108" height="24" rx="12" fill="${d}"/><rect x="60" y="78" width="80" height="30" rx="8" fill="#fff" opacity=".92"/>${[0,1,2,3].map(i=>`<rect x="${66+i*18}" y="83" width="12" height="20" rx="4" fill="#eaf6fd" stroke="#bfe4f6"/>`).join('')}`,
+ kit:(c,d)=>`<g transform="rotate(-18 120 60)"><rect x="98" y="20" width="12" height="70" rx="6" fill="#5ccdf5"/><rect x="96" y="12" width="16" height="16" rx="4" fill="#fff"/></g><path d="M40 62Q100 48 160 62L154 132Q100 144 46 132Z" fill="${c}"/><path d="M42 64Q100 52 158 64" stroke="#fff" stroke-width="4" stroke-dasharray="6 5" fill="none"/><circle cx="158" cy="64" r="7" fill="#fff"/><g transform="translate(78 82) scale(.44)" fill="#fff">${TOOTH}</g>`,
+ floss:(c,d)=>`<path d="M140 74C170 70 178 100 168 128" stroke="${d}" stroke-width="2" fill="none"/><circle cx="100" cy="86" r="50" fill="${c}"/><circle cx="100" cy="86" r="34" fill="#fff" opacity=".92"/><circle cx="100" cy="86" r="20" fill="${c}" opacity=".25"/><rect x="132" y="66" width="18" height="12" rx="3" fill="${d}"/><path d="M62 60A50 50 0 0 1 92 38" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".45"/>`,
+ irr:(c,d)=>`<rect x="56" y="96" width="88" height="44" rx="14" fill="${c}"/><rect x="62" y="38" width="66" height="64" rx="12" fill="#d6ecfb"/><rect x="62" y="62" width="66" height="40" rx="10" fill="#8fd3f6"/><rect x="68" y="44" width="8" height="52" rx="4" fill="#fff" opacity=".5"/><circle cx="100" cy="118" r="7" fill="#fff"/><g transform="rotate(14 150 80)"><rect x="142" y="38" width="16" height="84" rx="8" fill="#fff" stroke="${d}" stroke-width="2"/><rect x="148" y="16" width="4" height="24" rx="2" fill="${d}"/></g>`
 };
-const art=p=>{const[c,d,l]=p.col;return `<svg viewBox="0 0 200 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="160" fill="${l}"/><circle cx="168" cy="22" r="54" fill="${c}" opacity=".12"/><ellipse cx="100" cy="148" rx="62" ry="7" fill="${d}" opacity=".18"/>${PS[p.k](c,d)}</svg>`};
-const PC={Ortodoncia:['#0b4f96','#2f7fd3'],Prevención:['#0b6e6c','#14a3a0'],Urgencias:['#c8382a','#ff6b5b'],Niños:['#4b32b8','#7a5af5'],Estética:['#0a3f7a','#ff8a7d']};
-const cover=(p,i)=>{const[a,b]=PC[p.c]||PC.Ortodoncia;return `<svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="320" height="160" fill="url(#g${i})"/><circle cx="250" cy="80" r="70" fill="#fff" opacity=".1"/><circle cx="250" cy="80" r="46" fill="#fff" opacity=".12"/><g transform="translate(206 36) scale(.88)"><g fill="#fff">${TOOTH}</g>${OV[p.k]||''}</g>${[0,1,2,3,4,5,6].map(j=>`<circle cx="${24+j*22}" cy="${130-(j%3)*6}" r="3" fill="#fff" opacity=".35"/>`).join('')}</svg>`};
+const art=p=>{const[c,d,l]=p.col;return `<svg viewBox="0 0 200 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="160" fill="${l}"/><circle cx="168" cy="22" r="54" fill="${c}" opacity=".08"/><ellipse cx="100" cy="148" rx="62" ry="7" fill="${d}" opacity=".16"/>${PS[p.k](c,d)}</svg>`};
+const cover=(p,i)=>`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="g${i}" cx=".8" cy=".3" r=".9"><stop offset="0" stop-color="${i%2?'#1766e6':'#14508f'}"/><stop offset="1" stop-color="#081627"/></radialGradient></defs><rect width="320" height="180" fill="url(#g${i})"/><g stroke="rgba(255,255,255,.06)"><path d="M0 45h320M0 90h320M0 135h320M64 0v180M128 0v180M192 0v180M256 0v180"/></g><circle cx="240" cy="90" r="64" fill="#5ccdf5" opacity=".08"/><g transform="translate(196 44) scale(.9)"><g fill="none" stroke="#fff" stroke-width="3">${TOOTH}</g>${OV[p.k]||''}</g><text x="24" y="150" font-size="13" font-weight="700" fill="#5ccdf5">${p.c}</text></svg>`;
 
-/* treatment art */
-const CC={Prevención:['#0b6e6c','#e2f7f6'],Restauración:['#0b4f96','#e8f2ff'],Endodoncia:['#0b4f96','#e3efff'],Prótesis:['#c8382a','#ffeceb'],Estética:['#4b32b8','#efeaff'],Ortodoncia:['#0b4f96','#e8f2ff'],Cirugía:['#0a3f7a','#e8f2ff']};
-const ROOTS={inf:{w:96,cusp:3,h:52,r:[[-24,13,-10,74],[24,13,10,74]]},sup:{w:92,cusp:3,h:50,r:[[-26,11,-18,62],[26,11,16,62],[0,10,0,70]]},pre:{w:66,cusp:2,h:50,r:[[-8,13,-3,82],[8,13,3,82]]},inc:{w:50,cusp:1,h:60,r:[[0,16,0,92]]}};
-const endo=(r,c,l)=>{const T=ROOTS[r],cx=120,yt=22,yb=yt+T.h,x0=cx-T.w/2,x1=cx+T.w/2,n=T.cusp,step=T.w/n;
- let cr=`M${x0} ${yb} L${x0} ${yt+16}`;for(let j=0;j<n;j++){const a=x0+j*step,b=a+step;cr+=` Q${a+step/2} ${yt-14} ${b} ${yt+(j==n-1?16:6)}`}cr+=` L${x1} ${yb} Q${cx} ${yb+10} ${x0} ${yb}Z`;
- const order=[...T.r].sort((a,b)=>a[2]===0?-1:1);
- const roots=order.map(([b,w,tl,len],i)=>{const bx=cx+b,ax=bx+tl,ay=yb+len;return `<path d="M${bx-w} ${yb-2}Q${bx-w+tl*.5} ${yb+len*.6} ${ax} ${ay}Q${bx+w+tl*.5} ${yb+len*.6} ${bx+w} ${yb-2}Z" fill="#fbf4e8" stroke="#d8c6a6" stroke-width="2" ${tl===0&&T.r.length===3?'opacity=".8"':''}/><path d="M${bx} ${yb-6}Q${bx+tl*.45} ${yb+len*.55} ${ax} ${ay-5}" stroke="#ff6b5b" stroke-width="3.4" fill="none" stroke-linecap="round"/>`}).join('');
- return `<svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="en${r}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d3e2f3"/></linearGradient></defs><rect width="240" height="160" fill="${l}"/><g transform="translate(26 22) scale(.78)"><rect x="-40" y="${yb+6}" width="320" height="${200-yb}" fill="#b4cdea" opacity=".7"/><path d="M-40 ${yb+4}Q60 ${yb-8} 120 ${yb+6}T280 ${yb+2}V${yb+20}H-40Z" fill="#f4a3ad"/>${roots}<path d="${cr}" fill="url(#en${r})" stroke="#9fbde0" stroke-width="2"/><rect x="${cx-T.w*.22}" y="${yb-16}" width="${T.w*.44}" height="14" rx="6" fill="#ff6b5b"/><path d="M${x0+8} ${yt+20}Q${x0+6} ${yt+34} ${x0+12} ${yb-6}" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></g><circle cx="210" cy="26" r="5" fill="#ff6b5b"/><circle cx="222" cy="44" r="3" fill="#0b4f96" opacity=".4"/></svg>`};
-const arch=(clear,l)=>{const cx=120,cy=26,RX=82,RY=104;const gap=clear?[]:[2,3,9,10];let teeth='';
- for(let i=0;i<14;i++){if(gap.includes(i))continue;const t=Math.PI*(.06+.88*i/13),x=cx-RX*Math.cos(t),y=cy+RY*Math.sin(t)*.95,ang=(Math.atan2(RY*Math.cos(t),RX*Math.sin(t))*180/Math.PI);const big=i<3||i>10,w=big?24:16,h=big?20:15;
- teeth+=`<g transform="translate(${x} ${y}) rotate(${-ang+90})"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${big?7:6}" fill="${clear?'rgba(255,255,255,.55)':'#fff'}" stroke="${clear?'#fff':'#e6d9cf'}" stroke-width="${clear?2:1}"/>${big&&!clear?`<path d="M${-w/4} 0h${w/2}M0 ${-h/4}v${h/2}" stroke="#eadfd6" stroke-width="1.6"/>`:''}</g>`}
- const path=`M${cx-RX*Math.cos(Math.PI*.04)} ${cy+RY*Math.sin(Math.PI*.04)}A${RX} ${RY*.95} 0 0 0 ${cx+RX*Math.cos(Math.PI*.04)} ${cy+RY*Math.sin(Math.PI*.04)}`;
- return `<svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="240" height="160" fill="${clear?'#2f7fd3':l}"/>${clear?'<circle cx="200" cy="30" r="60" fill="#fff" opacity=".1"/>':''}<ellipse cx="120" cy="150" rx="80" ry="6" fill="#062f5c" opacity=".15"/>${clear?`<path d="${path}" stroke="rgba(255,255,255,.35)" stroke-width="34" fill="none" stroke-linecap="round"/><path d="${path}" stroke="#fff" stroke-width="2" fill="none" opacity=".8" transform="translate(0 -14)"/>`:`<path d="${path}" stroke="#f08a98" stroke-width="40" fill="none" stroke-linecap="round" opacity=".9"/><path d="${path}" stroke="#f7b3bd" stroke-width="18" fill="none" stroke-linecap="round" transform="translate(0 -6)"/><path d="M38 ${cy+30}q-14 -18 6 -26M202 ${cy+30}q14 -18 -6 -26" stroke="#f08a98" stroke-width="10" fill="none" stroke-linecap="round"/>`}${teeth}</svg>`};
-const gen=t=>{const[c,l]=CC[t.c]||CC.Prevención;return `<svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="240" height="160" fill="${l}"/><circle cx="120" cy="82" r="62" fill="${c}" opacity=".1"/><ellipse cx="120" cy="146" rx="46" ry="6" fill="${c}" opacity=".18"/><g transform="translate(76 30) scale(.88)"><g fill="#fff" stroke="${c}" stroke-width="3">${TOOTH}</g>${OV[t.k]||''}</g></svg>`};
-const tart=t=>{const[c,l]=CC[t.c]||CC.Prevención;return t.a==='endo'?endo(t.r,c,l):t.a==='flex'?arch(0,l):t.a==='ret'?arch(1,l):gen(t)};
+/* featured */
+$('#feat').innerHTML=TR.filter(t=>t.img).map(t=>`<article class="fc" id="tr-${t.id}"><div class="im"><img src="img/${t.img}.jpg" alt="${t.n}, caso de CMI" loading="lazy"></div><div class="bd"><span class="cat">${t.c} · ${t.m} min${t.ok?'<span class="off">Catálogo CMI</span>':''}</span><h3>${t.n}</h3><p>${t.t}</p><div class="ft"><span class="price">${PH(t)}</span><button class="btn sm" data-b="${t.id}">Agendar</button></div></div></article>`).join('');
 
-/* treatments */
-let cat='Todos',pcat='Todos';
-const cats=['Todos',...new Set(TR.map(t=>t.c))];
-const renderTR=()=>{
- $('#cats').innerHTML=cats.map(c=>`<button class="chip${c===cat?' on':''}" data-c="${c}">${c}</button>`).join('');
- $('#trs').innerHTML=TR.filter(t=>cat==='Todos'||t.c===cat).map(t=>`<article class="tr" id="tr-${t.id}"><div class="art">${tart(t)}${t.ok?'<span class="badge">Precio CMI</span>':''}</div><div class="bd"><span class="dur">${t.c} · ${t.m} min</span><h3>${t.n}</h3><p>${t.t}</p><div class="row"><span class="price">${t.p?(t.d?'<small>desde</small>':'')+L(t.p):'<small>Precio a consultar</small>'}</span><button class="btn sm blue" data-b="${t.id}">Agendar</button></div></div></article>`).join('');
-};
-$('#cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){cat=b.dataset.c;renderTR()}});
-$('#trs').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b){$('#bt').value=b.dataset.b;sum();location.hash='agendar';$('#agendar').scrollIntoView()}});
+/* price list */
+let cat='Todas';
+const cats=['Todas',...new Set(TR.map(t=>t.c))];
+const short=t=>t.length>70?t.slice(0,t.indexOf(' ',50))+'…':t;
+const renderMenu=()=>{$('#cats').innerHTML=cats.map(c=>`<button class="tab${c===cat?' on':''}" data-c="${c}">${c}</button>`).join('');
+ const gs=cats.slice(1).filter(c=>cat==='Todas'||c===cat);
+ $('#menu').innerHTML=gs.map(g=>`<div class="grp"><h3>${g}</h3>${TR.filter(t=>t.c===g).map(t=>`<div class="li" id="pl-${t.id}"><span class="nm">${t.n}${t.ok?'<span class="off">Catálogo CMI</span>':''}<small>${t.m} min · ${short(t.t)}</small></span><span class="dots"></span><span class="pp">${PH(t)}</span><button data-b="${t.id}">Agendar</button></div>`).join('')}</div>`).join('');
+ $('#menu').style.gridTemplateColumns=gs.length>1?'':'minmax(0,1fr)'};
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){cat=b.dataset.c;renderMenu()}});
 
 /* products */
-const pcats=['Todos',...new Set(PR.map(p=>p.c))];
-const renderPR=()=>{
- $('#pcats').innerHTML=pcats.map(c=>`<button class="chip${c===pcat?' on':''}" data-c="${c}">${c}</button>`).join('');
- $('#prs').innerHTML=PR.filter(p=>pcat==='Todos'||p.c===pcat).map(p=>`<article class="pr"><div class="art">${art(p)}</div><div class="bd"><span class="tag">${p.c}</span><h3>${p.n}</h3><p>${p.t}</p><div class="row" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span class="price">${L(p.p)}</span><a class="btn sm" href="${wa('Hola, quiero pedir: '+p.n+' ('+L(p.p)+')')}" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></div></article>`).join('');
-};
+let pcat='Todos';const pcats=['Todos',...new Set(PR.map(p=>p.c))];
+const renderPR=()=>{$('#pcats').innerHTML=pcats.map(c=>`<button class="tab${c===pcat?' on':''}" data-c="${c}">${c}</button>`).join('');
+ $('#prs').innerHTML=PR.filter(p=>pcat==='Todos'||p.c===pcat).map(p=>`<article class="pr"><div class="art">${art(p)}</div><div class="bd"><span class="tag">${p.c}</span><h3>${p.n}</h3><p>${p.t}</p><div class="ft"><span class="price">${L(p.p)}</span><a class="btn sm" href="${wa('Hola, quiero pedir: '+p.n+' ('+L(p.p)+')')}" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Pedir</a></div></div></article>`).join('')};
 $('#pcats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){pcat=b.dataset.c;renderPR()}});
 
-/* posts */
+/* posts + faq */
 const renderPO=()=>{const q=$('#pq').value.trim().toLowerCase();const r=PO.map((p,i)=>[p,i]).filter(([p])=>!q||(p.t+' '+p.c+' '+p.r).toLowerCase().includes(q));
- $('#pos').innerHTML=r.length?r.map(([p,i])=>`<article class="po" id="po-${i}"><div class="cv">${cover(p,i)}</div><div class="bd"><span class="meta">${p.c} · ${p.f}</span><h3>${p.t}</h3><p>${p.r.split('. ')[0]}.</p><details><summary>Leer más</summary><p>${p.r}</p></details></div></article>`).join(''):`<div class="empty">No encontramos publicaciones sobre «${esc(q)}». Escríbenos por WhatsApp y te respondemos.</div>`};
+ $('#pos').innerHTML=r.length?r.map(([p,i])=>`<article class="po" id="po-${i}"><div class="cv">${cover(p,i)}</div><div class="bd"><span class="meta">${p.f}</span><h3>${p.t}</h3><p>${p.r.split('. ')[0]}.</p><details><summary>Leer más</summary><p>${p.r}</p></details></div></article>`).join(''):`<div class="empty">No encontramos publicaciones sobre «${esc(q)}». Escríbenos por WhatsApp y te respondemos.</div>`};
 $('#pq').addEventListener('input',renderPO);
-$('#faq').innerHTML=FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+$('#faq').innerHTML=FAQ.map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
 
 /* global search */
-const IDX=[...TR.map(t=>({l:t.n,s:'Tratamiento · '+PV(t),h:'tr-'+t.id,x:t.n+' '+t.c+' '+t.t})),...PR.map(p=>({l:p.n,s:'Producto · '+L(p.p),h:'productos',x:p.n+' '+p.c+' '+p.t})),...PO.map((p,i)=>({l:p.t,s:'Publicación',h:'po-'+i,x:p.t+' '+p.c+' '+p.r})),...FAQ.map(f=>({l:f[0],s:'Pregunta',h:'preguntas',x:f.join(' ')}))];
+const IDX=[...TR.map(t=>({l:t.n,s:PV(t),h:t.img?'tr-'+t.id:'pl-'+t.id,x:t.n+' '+t.c+' '+t.t})),...PR.map(p=>({l:p.n,s:'Producto · '+L(p.p),h:'productos',x:p.n+' '+p.c+' '+p.t})),...PO.map((p,i)=>({l:p.t,s:'Publicación',h:'po-'+i,x:p.t+' '+p.c+' '+p.r})),...FAQ.map(f=>({l:f[0],s:'Pregunta',h:'visitanos',x:f.join(' ')}))];
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
-const SYN={muela:'extraccion endodoncia dolor cordal',nervio:'endodoncia',conducto:'endodoncia',placa:'protesis retenedor',dentadura:'protesis',protesis:'protesis flexible',dolor:'endodoncia extraccion urgencias',frenos:'brackets ortodoncia',blanco:'blanqueamiento',calza:'resina',caries:'resina sellantes'};
+const SYN={muela:'extraccion endodoncia dolor cordal',dolor:'endodoncia extraccion urgencias',nervio:'endodoncia',conducto:'endodoncia',frenos:'brackets ortodoncia',blanco:'blanqueamiento',calza:'resina',caries:'resina sellantes endodoncia',placa:'protesis retenedor',dentadura:'protesis',protesis:'protesis flexible'};
 $('#q').addEventListener('input',e=>{const q=norm(e.target.value.trim());const box=$('#res');if(q.length<2){box.hidden=true;return}
  const terms=q.split(/\s+/).flatMap(w=>[w,...(SYN[w]||'').split(' ').filter(Boolean)]);
  const r=IDX.map(i=>({i,sc:terms.filter(t=>norm(i.x).includes(t)).length})).filter(o=>o.sc).sort((a,b)=>b.sc-a.sc).slice(0,6);
@@ -446,91 +502,91 @@ $('#res').addEventListener('click',()=>{$('#res').hidden=true;$('#q').value=''})
 
 /* booking */
 const today=new Date();today.setHours(0,0,0,0);
-const DAYS=[];for(let i=0,d=new Date(today);DAYS.length<12;i++){d=new Date(today);d.setDate(today.getDate()+i);if(d.getDay())DAYS.push(d)}
+const DAYS=[];for(let i=0;DAYS.length<12;i++){const d=new Date(today);d.setDate(today.getDate()+i);if(d.getDay())DAYS.push(d)}
 const hoursFor=d=>d.getDay()===6?[8,9,10,11]:[8,9,10,11,13,14,15,16];
 const taken={};DAYS.forEach((d,i)=>{seed=31+i*13;taken[d.toDateString()]=hoursFor(d).filter(()=>rnd()<.38)});
 const nowH=new Date().getHours()+new Date().getMinutes()/60;
 const free=(d,h)=>!taken[d.toDateString()].includes(h)&&!(d.getTime()===today.getTime()&&h<=nowH);
 let bd=DAYS.find(d=>hoursFor(d).some(h=>free(d,h)))||DAYS[0],bh=null;
 $('#bt').innerHTML=TR.map(t=>`<option value="${t.id}">${t.n} · ${PV(t)}</option>`).join('');
+const sum=()=>{const t=TR.find(x=>x.id===$('#bt').value);$('#sT').textContent=t.n;$('#sD').textContent=cap(fd(bd));$('#sH').textContent=bh?hr(bh):'Escoge una hora';$('#sM').textContent=t.m+' minutos';$('#sP').textContent=PV(t)};
 const renderDays=()=>{$('#days').innerHTML=DAYS.map((d,i)=>`<button type="button" class="day${d===bd?' on':''}" data-i="${i}"><small>${DIAS[d.getDay()].slice(0,3)}</small><b>${d.getDate()}</b><small>${MES[d.getMonth()].slice(0,3)}</small></button>`).join('');
- const hs=hoursFor(bd);$('#times').innerHTML=hs.map(h=>`<button type="button" class="time${h===bh?' on':''}" data-h="${h}" ${free(bd,h)?'':'disabled'}>${hr(h)}</button>`).join('');sum()};
-const sum=()=>{const t=TR.find(x=>x.id===$('#bt').value);$('#sT').textContent=t.n;$('#sD').textContent=fd(bd);$('#sH').textContent=bh?hr(bh):'Escoge una hora';$('#sM').textContent=t.m+' minutos';$('#sP').textContent=PV(t)};
+ $('#times').innerHTML=hoursFor(bd).map(h=>`<button type="button" class="time${h===bh?' on':''}" data-h="${h}" ${free(bd,h)?'':'disabled'}>${hr(h)}</button>`).join('');sum()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b){$('#bt').value=b.dataset.b;sum();$('#agendar').scrollIntoView()}});
 $('#days').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){bd=DAYS[+b.dataset.i];bh=null;renderDays()}});
 $('#times').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(b&&!b.disabled){bh=+b.dataset.h;renderDays();$('#berr').textContent=''}});
 $('#bt').addEventListener('change',sum);
 const ns=(()=>{for(const d of DAYS)for(const h of hoursFor(d))if(free(d,h))return [d,h]})();
-if(ns){const[d,h]=ns;$('#nextSlot').textContent=(d.getTime()===today.getTime()?'Hoy':DIAS[d.getDay()][0].toUpperCase()+DIAS[d.getDay()].slice(1)+' '+d.getDate())+', '+hr(h);document.querySelector('.slot a').addEventListener('click',()=>{bd=d;bh=h;renderDays()})}
+if(ns){const[d,h]=ns;$('#nextSlot').textContent=(d.getTime()===today.getTime()?'Hoy':cap(DIAS[d.getDay()])+' '+d.getDate())+', '+hr(h);$('#nextGo').addEventListener('click',()=>{bd=d;bh=h;renderDays()})}
 const BOOK=[];
 $('#bf').addEventListener('submit',e=>{e.preventDefault();const n=$('#bn').value.trim(),p=$('#bp').value.replace(/\D/g,'');
  if(!bh){$('#berr').textContent='Escoge una hora disponible.';return}
  if(n.length<3){$('#berr').textContent='Escribe tu nombre completo.';$('#bn').focus();return}
  if(p.length<8){$('#berr').textContent='Escribe un número de WhatsApp de 8 dígitos.';$('#bp').focus();return}
  const t=TR.find(x=>x.id===$('#bt').value);BOOK.push({d:bd,h:bh,n,t:t.n,s:'Pendiente',nw:1});taken[bd.toDateString()].push(bh);
- const msg='Hola, aparté una cita: '+t.n+', '+fd(bd)+' a las '+hr(bh)+'. A nombre de '+n+'.';
- $('#ok').innerHTML=`<b>¡Cita apartada!</b><br>${esc(n)}, te esperamos el ${fd(bd)} a las ${hr(bh)}. En la demo la cita ya aparece en el panel del doctor.<br><a class="btn sm" style="margin-top:10px" href="${wa(msg)}" target="_blank" rel="noopener">Confirmar por WhatsApp</a> <a class="btn sm ghost" style="margin-top:10px;color:#0b4f96" href="#panel" data-go="age">Ver en el panel</a>`;
+ const msg='Hola, aparté una cita en CMI: '+t.n+', '+fd(bd)+' a las '+hr(bh)+'. A nombre de '+n+'.';
+ $('#ok').innerHTML=`<b>¡Cita apartada!</b><br>${esc(n)}, te esperamos el ${fd(bd)} a las ${hr(bh)}. En esta demo la cita ya aparece en el panel del doctor.<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><a class="btn sm" href="${wa(msg)}" target="_blank" rel="noopener">Confirmar por WhatsApp</a><a class="btn sm line" style="color:#1766e6" href="#panel" data-go="age">Ver en el panel</a></div>`;
  $('#ok').classList.add('show');bh=null;renderDays();renderAG()});
 
-/* doctor panel data */
-const MONTHS=[];for(let i=5;i>=0;i--){const d=new Date(today.getFullYear(),today.getMonth()-i,1);MONTHS.push(d)}
-const W={con:22,lim:30,sel:8,res:24,cor:3,eant:2,epre:3,emi:3,ems:2,pfl:2,bla:6,car:2,ort:4,ctl:38,ret:4,ext:9,cor3:3};
+/* doctor panel */
+const MONTHS=[];for(let i=5;i>=0;i--)MONTHS.push(new Date(today.getFullYear(),today.getMonth()-i,1));
+const W={emi:3,ems:2,epre:3,eant:2,pfl:2,ret:4,con:22,lim:30,sel:8,res:24,ext:9,cor3:3,cor:3,ort:4,ctl:38,bla:6,car:2};
 seed=99;
-const DATA=MONTHS.map((m,i)=>{const cur=i===5,f=cur?today.getDate()/30:1;const g=.82+i*.05;const w={};TR.forEach(t=>w[t.id]=Math.max(0,Math.round(W[t.id]*g*(0.75+rnd()*.5)*f)));
+const DATA=MONTHS.map((m,i)=>{const cur=i===5,f=cur?today.getDate()/30:1,g=.82+i*.05,w={};TR.forEach(t=>w[t.id]=Math.max(0,Math.round(W[t.id]*g*(0.75+rnd()*.5)*f)));
  const pv={};PR.forEach((p,j)=>pv[p.n]=Math.round((p.p>500?3:[26,14,20,6,18,12,15][j]||8)*g*(0.7+rnd()*.6)*f));
- const citas=Object.values(w).reduce((a,b)=>a+b,0);const canc=Math.round(citas*(.06+rnd()*.05));const nuevos=Math.round(citas*(.22+rnd()*.08));
+ const citas=Object.values(w).reduce((a,b)=>a+b,0),canc=Math.round(citas*(.06+rnd()*.05)),nuevos=Math.round(citas*(.22+rnd()*.08));
  const ing=TR.reduce((a,t)=>a+w[t.id]*val(t),0)+PR.reduce((a,p)=>a+pv[p.n]*p.p,0);return{m,cur,w,pv,citas,canc,nuevos,ing}});
-$('#mon').innerHTML=DATA.map((d,i)=>`<option value="${i}">${MES[d.m.getMonth()][0].toUpperCase()+MES[d.m.getMonth()].slice(1)} ${d.m.getFullYear()}${d.cur?' (en curso)':''}</option>`).join('');
+$('#mon').innerHTML=DATA.map((d,i)=>`<option value="${i}">${cap(MES[d.m.getMonth()])} ${d.m.getFullYear()}${d.cur?' (en curso)':''}</option>`).join('');
 let mi=4;$('#mon').value=mi;
 const pct=(a,b)=>b?Math.round((a-b)/b*100):0;
 const ch=(a,b)=>{const v=pct(a,b);return `<span class="${v>=0?'up':'dn'}">${v>=0?'▲':'▼'} ${Math.abs(v)}% vs. mes anterior</span>`};
-const renderRES=()=>{const D=DATA[mi],P=DATA[mi-1];const mn=MES[D.m.getMonth()];
- $('#rTitle').textContent='Resumen de '+mn+(D.cur?' (hasta hoy)':'');
- const asis=Math.round((1-D.canc/D.citas)*100);
- $('#kpis').innerHTML=[['Ingresos',L(D.ing),P?ch(D.ing,P.ing):''],['Citas atendidas',D.citas-D.canc,P?ch(D.citas,P.citas):''],['Pacientes nuevos',D.nuevos,P?ch(D.nuevos,P.nuevos):''],['Asistencia',asis+'%',`<span class="note">${D.canc} cancelaciones</span>`]].map(k=>`<div class="kpi"><small>${k[0]}</small><b>${k[1]}</b>${k[2]}</div>`).join('');
- const top=TR.map(t=>[t.n,D.w[t.id],D.w[t.id]*val(t)]).sort((a,b)=>b[1]-a[1]).slice(0,7);const mx=top[0][1]||1;
- $('#topT').textContent='Trabajos más realizados en '+mn;
- $('#top').innerHTML=top.map(r=>`<div class="bar"><div>${r[0]}</div><div class="t"><i style="width:${r[1]/mx*100}%"></i></div><span>${r[1]}</span></div>`).join('');
- const tp=Object.entries(D.pv).sort((a,b)=>b[1]-a[1]).slice(0,5);const mp=tp[0][1]||1;
- $('#topP').innerHTML=tp.map(r=>`<div class="bar"><div>${r[0]}</div><div class="t"><i style="width:${r[1]/mp*100}%"></i></div><span>${r[1]} u.</span></div>`).join('');
- const best=TR.map(t=>[t.n,D.w[t.id]*val(t)]).sort((a,b)=>b[1]-a[1])[0];const trS=TR.reduce((a,t)=>a+D.w[t.id]*val(t),0);
- $('#insight').innerHTML=`<p>El trabajo que más se hizo fue <b style="color:var(--ink)">${top[0][0].toLowerCase()}</b> (${top[0][1]} veces), pero el que más dinero dejó fue <b style="color:var(--ink)">${best[0].toLowerCase()}</b> con ${L(best[1])}.</p><p style="margin-top:10px">Los tratamientos dejaron ${L(trS)} y los productos ${L(D.ing-trS)} (${Math.round((D.ing-trS)/D.ing*100)}% del total).</p><p style="margin-top:10px">${D.canc} citas se cancelaron. Un recordatorio por WhatsApp el día antes ayuda a bajar ese número.</p>`;
- draw()};
 const s=$('#ch');
-const draw=()=>{const Wd=s.clientWidth,H=s.clientHeight;if(!Wd)return;const m={l:Wd<520?8:12,r:8,t:28,b:30};const mx=Math.max(...DATA.map(d=>d.ing));const bw=(Wd-m.l-m.r)/DATA.length;
- s.innerHTML=DATA.map((d,i)=>{const h=(H-m.t-m.b)*d.ing/mx,x=m.l+i*bw+bw*.16,w=bw*.68,y=H-m.b-h;const on=i===mi;const lab=Wd<420?Math.round(d.ing/1000)+'k':L(d.ing);
- return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${on?'#ff6b5b':d.cur?'color-mix(in srgb,#2f7fd3 45%,transparent)':'#2f7fd3'}" style="cursor:pointer" data-m="${i}"/><text x="${x+w/2}" y="${y-8}" text-anchor="middle" font-size="${Wd<520?12:13}" font-weight="600" fill="currentColor">${lab}</text><text x="${x+w/2}" y="${H-10}" text-anchor="middle" font-size="13" fill="currentColor" opacity=".7">${MES[d.m.getMonth()].slice(0,3)}</text>`}).join('')};
+const draw=()=>{const Wd=s.clientWidth,H=s.clientHeight;if(!Wd)return;const m={l:8,r:8,t:28,b:30};const mx=Math.max(...DATA.map(d=>d.ing));const bw=(Wd-m.l-m.r)/DATA.length;
+ s.innerHTML='<defs><linearGradient id="bgr" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#1766e6"/><stop offset="1" stop-color="#5ccdf5"/></linearGradient></defs>'+DATA.map((d,i)=>{const h=(H-m.t-m.b)*d.ing/mx,x=m.l+i*bw+bw*.18,w=bw*.64,y=H-m.b-h,on=i===mi;const lab=Wd<460?Math.round(d.ing/1000)+'k':L(d.ing);
+ return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${on?'url(#bgr)':d.cur?'#c9dbf8':'#9dbcf2'}" style="cursor:pointer" data-m="${i}"/><text x="${x+w/2}" y="${y-9}" text-anchor="middle" font-size="${Wd<520?12:13}" font-weight="700" fill="currentColor">${lab}</text><text x="${x+w/2}" y="${H-10}" text-anchor="middle" font-size="13" fill="currentColor" opacity=".65">${MES[d.m.getMonth()].slice(0,3)}</text>`}).join('')};
 s.style.color='var(--ink)';
 const ro=new ResizeObserver(draw);ro.observe(s);
+const renderRES=()=>{const D=DATA[mi],P=DATA[mi-1],mn=MES[D.m.getMonth()];
+ $('#rTitle').textContent='Resumen de '+mn+(D.cur?' (hasta hoy)':'');
+ const asis=Math.round((1-D.canc/D.citas)*100);
+ $('#kpis').innerHTML=[['Ingresos del mes',L(D.ing),P?ch(D.ing,P.ing):''],['Citas atendidas',D.citas-D.canc,P?ch(D.citas,P.citas):''],['Pacientes nuevos',D.nuevos,P?ch(D.nuevos,P.nuevos):''],['Asistencia',asis+'%',`<span class="note">${D.canc} cancelaciones</span>`]].map(k=>`<div class="kpi"><small>${k[0]}</small><b>${k[1]}</b>${k[2]}</div>`).join('');
+ const top=TR.map(t=>[t.n,D.w[t.id]]).sort((a,b)=>b[1]-a[1]).slice(0,7),mx=top[0][1]||1;
+ $('#topT').textContent='Trabajos más realizados en '+mn;
+ $('#top').innerHTML=top.map(r=>`<div class="bar"><div>${r[0]}</div><div class="t"><i style="width:${r[1]/mx*100}%"></i></div><span>${r[1]}</span></div>`).join('');
+ const tp=Object.entries(D.pv).sort((a,b)=>b[1]-a[1]).slice(0,5),mp=tp[0][1]||1;
+ $('#topP').innerHTML=tp.map(r=>`<div class="bar"><div>${r[0]}</div><div class="t"><i style="width:${r[1]/mp*100}%"></i></div><span>${r[1]} u.</span></div>`).join('');
+ const best=TR.map(t=>[t.n,D.w[t.id]*val(t)]).sort((a,b)=>b[1]-a[1])[0],trS=TR.reduce((a,t)=>a+D.w[t.id]*val(t),0);
+ const endo=TR.filter(t=>t.c==='Endodoncia').reduce((a,t)=>a+D.w[t.id]*val(t),0);
+ $('#insight').innerHTML=`<p>El trabajo que más se hizo fue <b style="color:var(--ink)">${top[0][0].toLowerCase()}</b> (${top[0][1]} veces), pero el que más dinero dejó fue <b style="color:var(--ink)">${best[0].toLowerCase()}</b> con ${L(best[1])}.</p><p style="margin-top:10px">Las endodoncias dejaron ${L(endo)}, el ${Math.round(endo/D.ing*100)}% de los ingresos. Los productos aportaron ${L(D.ing-trS)}.</p><p style="margin-top:10px">${D.canc} citas se cancelaron. Un recordatorio por WhatsApp el día antes ayuda a bajar ese número.</p>`;
+ draw()};
 s.addEventListener('click',e=>{const r=e.target.closest('[data-m]');if(r){mi=+r.dataset.m;$('#mon').value=mi;renderRES()}});
 $('#mon').addEventListener('change',e=>{mi=+e.target.value;renderRES()});
 
-/* agenda */
 const NAMES=['María José Rivera','Carlos Andino','Ana Lucía Zelaya','José Ramón Osorto','Daniela Mejía','Luis Fernando Ordóñez','Karla Espinal','Óscar Midence','Gabriela Paz','Fernando Castillo','Sofía Aguilar','Wilmer Sánchez'];
 const STS=['Pendiente','Confirmada','Atendida','Canceló'];
-seed=5;const AG=hoursFor(today.getDay()?today:DAYS[0]).filter(()=>rnd()<.75).map((h,i)=>({d:today.getDay()?today:DAYS[0],h,n:NAMES[i],t:TR[[1,13,3,0,7,9,14,6][i%8]].n,s:h<nowH?'Atendida':i%3?'Confirmada':'Pendiente'}));
+const agDay=today.getDay()?today:DAYS[0];
+seed=5;const AG=hoursFor(agDay).filter(()=>rnd()<.75).map((h,i)=>({d:agDay,h,n:NAMES[i],t:TR[[7,14,0,6,9,4,2,5][i%8]].n,s:agDay===today&&h<nowH?'Atendida':i%3?'Confirmada':'Pendiente'}));
 const apRow=(a,showD)=>{const b=BOOK.includes(a);return `<div class="ap${a.nw?' new':''}"><div class="hr">${hr(a.h).replace(/ (a\. m\.|p\. m\.|m\.)$/,'')}<small>${a.h<12?'a. m.':a.h===12?'m.':'p. m.'}</small></div><div><b>${esc(a.n)}</b><small>${esc(a.t)}${a.nw?' · reservada desde el sitio':''}${showD?' · '+fd(a.d):''}</small></div><button class="st ${a.s}" data-k="${b?'b':'a'}" data-i="${(b?BOOK:AG).indexOf(a)}">${a.s}</button></div>`};
-const renderAG=()=>{const td=AG[0]?AG[0].d:today;$('#aTitle').textContent=(td===today?'Agenda de hoy, ':'Agenda del ')+fd(td);
- const todays=[...AG,...BOOK.filter(b=>b.d.getTime()===td.getTime())].sort((a,b)=>a.h-b.h);
+const renderAG=()=>{$('#aTitle').textContent=(agDay===today?'Agenda de hoy, ':'Agenda del ')+fd(agDay);
+ const todays=[...AG,...BOOK.filter(b=>b.d.getTime()===agDay.getTime())].sort((a,b)=>a.h-b.h);
  $('#ag').innerHTML=todays.map(a=>apRow(a,0)).join('')||'<div class="empty">No hay citas para hoy.</div>';
- const up=BOOK.filter(b=>b.d.getTime()!==td.getTime()).sort((a,b)=>a.d-b.d||a.h-b.h);
+ const up=BOOK.filter(b=>b.d.getTime()!==agDay.getTime()).sort((a,b)=>a.d-b.d||a.h-b.h);
  $('#ag2').innerHTML=up.map(a=>apRow(a,1)).join('')||'<div class="empty">Cuando alguien agende desde el sitio, su cita aparece aquí al instante. Pruébalo en «Agendar».</div>'};
 ['#ag','#ag2'].forEach(id=>$(id).addEventListener('click',e=>{const b=e.target.closest('.st');if(!b)return;const a=(b.dataset.k==='b'?BOOK:AG)[+b.dataset.i];if(a){a.s=STS[(STS.indexOf(a.s)+1)%STS.length];renderAG()}}));
 
-/* works table */
 seed=21;const WK=[];for(let i=0;i<24;i++){const d=new Date(today);d.setDate(today.getDate()-Math.floor(i*1.3)-1);if(!d.getDay())d.setDate(d.getDate()-1);const t=TR[Math.floor(rnd()*TR.length)];WK.push({d,n:NAMES[Math.floor(rnd()*NAMES.length)],t:t.n,p:val(t),pg:rnd()<.8})}
 const renderTB=()=>{const q=norm($('#tq').value.trim());const r=WK.filter(w=>!q||norm(w.n+' '+w.t).includes(q));
  $('#tb').innerHTML=r.map(w=>`<tr><td data-l="Fecha">${w.d.getDate()} ${MES[w.d.getMonth()].slice(0,3)}</td><td data-l="Paciente">${w.n}</td><td data-l="Trabajo">${w.t}</td><td data-l="Monto" class="n">${L(w.p)}</td><td data-l="Pago"><span class="pill ${w.pg?'p':'d'}">${w.pg?'Pagado':'Pendiente'}</span></td></tr>`).join('')||`<tr><td colspan="5">Sin resultados para «${esc($('#tq').value)}».</td></tr>`};
 $('#tq').addEventListener('input',renderTB);
 
-/* panel tabs + routing */
 const tab=t=>{document.querySelectorAll('#ptabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));['res','age','tra'].forEach(x=>$('#t-'+x).hidden=x!==t);if(t==='res')requestAnimationFrame(draw)};
 $('#ptabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)tab(b.dataset.t)});
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)setTimeout(()=>tab(g.dataset.go),0)});
-const route=()=>{const h=location.hash.slice(1);const adm=h==='panel';document.body.classList.toggle('adm',adm);if(adm){scrollTo(0,0);requestAnimationFrame(draw)}
+const route=()=>{const h=location.hash.slice(1),adm=h==='panel';document.body.classList.toggle('adm',adm);if(adm){scrollTo(0,0);requestAnimationFrame(draw)}
  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h))};
 addEventListener('hashchange',route);
 
-renderTR();renderPR();renderPO();renderDays();renderRES();renderAG();renderTB();route();
+renderMenu();renderPR();renderPO();renderDays();renderRES();renderAG();renderTB();route();
 }
 </script>
 </body>
